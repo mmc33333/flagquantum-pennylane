@@ -1,6 +1,7 @@
 """FlagQuantum state evolution. All physical states and operators live on the requested GPU."""
 import flagquantum as fq
 from importlib.util import find_spec
+import numpy as np
 import pennylane as qml
 import torch
 from flagquantum.simulation.density_matrix import apply_kraus_density
@@ -32,6 +33,12 @@ def program(tape, n):
                 layout.append((tuple(inst.wires), len(mats)))
                 arrays.extend(mats)
         else:
+            if isinstance(op, (qml.ops.op_math.Pow, qml.ops.op_math.Pow2)) and isinstance(
+                op.base, (qml.RX, qml.RY, qml.RZ, qml.PhaseShift)
+            ):
+                # PennyLane defines powers of these rotations by scaling the angle.
+                # This path also works for traced angles and integer/negative powers.
+                (op,) = op.base.pow(op.z)
             mats = (op.kraus_matrices() if isinstance(op, qml.operation.Channel)
                     else [qml.matrix(op, wire_order=op.wires)])
             layout.append((tuple(op.wires), len(mats)))
@@ -119,11 +126,19 @@ def bridged_state(arrays, layout, has_input, n, dtype, device, mixed, interface)
     import jax.numpy as xp
     shape = (2**n, 2**n) if mixed else (2**n,)
     cast = jax.dtypes.canonicalize_dtype(dtype_name)
+    real_dtype = xp.empty((), dtype=cast).real.dtype
+
+    def host_parts(args):
+        state = np.ascontiguousarray(forward(args), dtype=cast)
+        return state.view(real_dtype).reshape(*shape, 2)
+
     @jax.custom_jvp
     def fn(args):
-        return jax.pure_callback(lambda a: forward(a).astype(cast),
-                                 jax.ShapeDtypeStruct(shape, cast), args,
-                                 vmap_method="sequential")
+        # As in the CPU bridge, keep the FFI callback out of the root of the
+        # compiled function on JAX 0.7.1's CPU backend.
+        parts = jax.pure_callback(host_parts, jax.ShapeDtypeStruct((*shape, 2), real_dtype),
+                                  args, vmap_method="sequential")
+        return jax.lax.complex(parts[..., 0], parts[..., 1])
     @fn.defjvp
     def rule(primals, tangents):
         return fn(*primals), jax.jvp(lambda a: product(a, xp), primals, tangents)[1]
