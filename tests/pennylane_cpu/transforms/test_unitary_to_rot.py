@@ -1,0 +1,495 @@
+# Copyright 2018-2021 Xanadu Quantum Technologies Inc.
+
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+
+#     http://www.apache.org/licenses/LICENSE-2.0
+
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""
+Tests for the QubitUnitary decomposition transforms.
+"""
+
+
+from itertools import product
+
+
+import pytest
+from gate_data import H, I, S, T, X, Z
+from scipy.stats import unitary_group
+from pennylane_cpu.support.optimization_utils import check_matrix_equivalence
+
+
+import pennylane as qp
+from pennylane import numpy as np
+
+
+from pennylane.transforms import unitary_to_rot
+
+
+typeof_gates_zyz = (qp.RZ, qp.RY, qp.RZ)
+single_qubit_decompositions = [
+    (I, typeof_gates_zyz, [0.0, 0.0, 0.0]),
+    (Z, typeof_gates_zyz, [np.pi / 2, 0.0, np.pi / 2]),
+    (S, typeof_gates_zyz, [np.pi / 4, 0.0, np.pi / 4]),
+    (T, typeof_gates_zyz, [np.pi / 8, 0.0, np.pi / 8]),
+    (H, typeof_gates_zyz, [np.pi, np.pi / 2, 0.0]),
+    (X, typeof_gates_zyz, [np.pi / 2, np.pi, 7 * np.pi / 2]),
+    (qp.RZ(0.3, wires=0).matrix(), typeof_gates_zyz, [0.15, 0.0, 0.15]),
+    (
+        qp.RZ(-0.5, wires=0).matrix(),
+        typeof_gates_zyz,
+        [4 * np.pi - 0.25, 0.0, 4 * np.pi - 0.25],
+    ),
+    (qp.Rot(0.2, 0.5, -0.3, wires=0).matrix(), typeof_gates_zyz, [0.2, 0.5, 4 * np.pi - 0.3]),
+    (
+        np.array(
+            [
+                [0, -9.831019270939975e-01 + 0.1830590094588862j],
+                [9.831019270939975e-01 + 0.1830590094588862j, 0],
+            ]
+        ),
+        typeof_gates_zyz,
+        [12.382273469673908, np.pi, 0.18409714468526417],
+    ),
+    (
+        np.exp(1j * 0.02) * qp.Rot(-1.0, 2.0, -3.0, wires=0).matrix(),
+        typeof_gates_zyz,
+        [4 * np.pi - 1.0, 2.0, 4 * np.pi - 3.0],
+    ),
+]
+
+
+def qfunc(U):
+    qp.Hadamard(wires=9)
+    qp.QubitUnitary(U, wires=9)
+    qp.CNOT(wires=[10, 9])
+
+
+class TestDecomposeSingleQubitUnitaryTransform:
+    """Tests to ensure the transform itself works in all interfaces."""
+
+
+    def test_unitary_to_rot_device_transform_programqnode(self):
+        """Test for applying the transform on a QNode."""
+        dev = qp.device("flagquantum.qubit", wires=2)
+
+        U = np.exp(1j * 0.02) * qp.Rot(-1.0, 2.0, -3.0, wires=0).matrix()
+
+        @qp.qnode(device=dev)
+        def circuit(U):
+            qp.Hadamard(wires=1)
+            qp.QubitUnitary(U, wires=0)
+            qp.CNOT(wires=[1, 0])
+            return qp.expval(qp.PauliZ(0))
+
+        transformed_qnode = unitary_to_rot(circuit)
+        res_trans = transformed_qnode(U)
+        res = circuit(U)
+        assert np.allclose(res_trans, res)
+
+
+    @pytest.mark.jax
+    @pytest.mark.parametrize("U,expected_gates,expected_params", single_qubit_decompositions)
+    # pylint: disable-next=unused-argument
+    def test_unitary_to_rot_jax_jit(self, U, expected_gates, expected_params):
+        """Test that the transform works in the JAX interface with JIT."""
+        import jax
+
+        U = jax.numpy.array(U, dtype=jax.numpy.complex128)
+
+        dev = qp.device("flagquantum.qubit", wires=[9, 10])
+
+        def test_qfunc(U):
+            qfunc(U)
+            return qp.expval(qp.PauliX(9) @ qp.PauliZ(10))
+
+        original_qnode = qp.QNode(test_qfunc, dev)
+        transformed_qnode = qp.QNode(unitary_to_rot(test_qfunc), dev)
+        jitted_qnode = jax.jit(transformed_qnode)
+
+        original_result = original_qnode(U)
+        transformed_result = transformed_qnode(U)
+        jitted_result = jitted_qnode(U)
+        assert np.allclose(transformed_result, original_result)
+        assert np.allclose(jitted_result, original_result)
+
+
+def original_qfunc_for_grad(angles):
+    qp.Hadamard(wires=9)
+    qp.RZ(angles[0], wires=9)
+    qp.RX(angles[1], wires=10)
+    qp.CNOT(wires=[10, 9])
+    return qp.expval(qp.PauliX(wires=9))
+
+
+angle_pairs = [[0.3, 0.3], [np.pi, -0.65], [0.0, np.pi / 2], [np.pi / 3, 0.0]]
+diff_methods = ["parameter-shift", "backprop"]
+angle_diff_pairs = list(product(angle_pairs, diff_methods))
+
+
+class TestQubitUnitaryDifferentiability:
+    """Tests to ensure the transform is fully differentiable in all interfaces for
+    single-qubit unitary decompositions."""
+
+
+    @pytest.mark.autograd
+    @pytest.mark.parametrize("rot_angles,diff_method", angle_diff_pairs)
+    def test_gradient_unitary_to_rot(self, rot_angles, diff_method):
+        """Tests differentiability in autograd interface."""
+
+        def qfunc_with_qubit_unitary(angles):
+            z = angles[0]
+            x = angles[1]
+
+            Z_mat = np.array([[np.exp(-1j * z / 2), 0.0], [0.0, np.exp(1j * z / 2)]])
+
+            c = np.cos(x / 2)
+            s = np.sin(x / 2) * 1j
+            X_mat = np.array([[c, -s], [-s, c]])
+
+            qp.Hadamard(wires=9)
+            qp.QubitUnitary(Z_mat, wires=9)
+            qp.QubitUnitary(X_mat, wires=10)
+            qp.CNOT(wires=[10, 9])
+            return qp.expval(qp.PauliX(wires=9))
+
+        dev = qp.device("flagquantum.qubit", wires=[9, 10])
+
+        original_qnode = qp.QNode(original_qfunc_for_grad, dev, diff_method=diff_method)
+
+        transformed_qfunc = unitary_to_rot(qfunc_with_qubit_unitary)
+        transformed_qnode = qp.QNode(transformed_qfunc, dev, diff_method=diff_method)
+
+        angles = np.array(rot_angles, requires_grad=True)
+        assert qp.math.allclose(original_qnode(angles), transformed_qnode(angles), atol=1e-7)
+
+        original_grad = qp.grad(original_qnode)(angles)
+        transformed_grad = qp.grad(transformed_qnode)(angles)
+
+        assert qp.math.allclose(original_grad, transformed_grad, atol=1e-7)
+
+
+    @pytest.mark.torch
+    @pytest.mark.parametrize("rot_angles,diff_method", angle_diff_pairs)
+    def test_gradient_unitary_to_rot_torch(self, rot_angles, diff_method):
+        """Tests differentiability in torch interface."""
+        import torch
+
+        def qfunc_with_qubit_unitary(angles):
+            z = angles[0]
+            x = angles[1]
+
+            # Had to do this in order to make a torch tensor of torch tensors
+            Z_mat = torch.stack(
+                [
+                    torch.exp(-1j * z / 2),
+                    torch.tensor(0.0),
+                    torch.tensor(0.0),
+                    torch.exp(1j * z / 2),
+                ]
+            ).reshape(2, 2)
+
+            # Variables need to be complex
+            c = torch.cos(x / 2).type(torch.complex64)
+            s = torch.sin(x / 2) * 1j
+
+            X_mat = torch.stack([c, -s, -s, c]).reshape(2, 2)
+
+            qp.Hadamard(wires=9)
+            qp.QubitUnitary(Z_mat, wires=9)
+            qp.QubitUnitary(X_mat, wires=10)
+            qp.CNOT(wires=[10, 9])
+            return qp.expval(qp.PauliX(wires=9))
+
+        dev = qp.device("flagquantum.qubit", wires=[9, 10])
+
+        original_qnode = qp.QNode(original_qfunc_for_grad, dev, diff_method=diff_method)
+        original_input = torch.tensor(rot_angles, dtype=torch.float64, requires_grad=True)
+        original_result = original_qnode(original_input)
+
+        transformed_qfunc = unitary_to_rot(qfunc_with_qubit_unitary)
+        transformed_qnode = qp.QNode(transformed_qfunc, dev, diff_method=diff_method)
+        transformed_input = torch.tensor(rot_angles, dtype=torch.float64, requires_grad=True)
+        transformed_result = transformed_qnode(transformed_input)
+
+        assert qp.math.allclose(original_result, transformed_result, atol=1e-7)
+
+        original_result.backward()
+        transformed_result.backward()
+
+        assert qp.math.allclose(original_input.grad, transformed_input.grad, atol=1e-7)
+
+
+    @pytest.mark.jax
+    @pytest.mark.parametrize("rot_angles,diff_method", angle_diff_pairs)
+    def test_gradient_unitary_to_rot_jax(self, rot_angles, diff_method):
+        """Tests differentiability in jax interface."""
+        import jax
+        from jax import numpy as jnp
+
+        def qfunc_with_qubit_unitary(angles):
+            z = angles[0]
+            x = angles[1]
+
+            Z_mat = jnp.array([[jnp.exp(-1j * z / 2), 0.0], [0.0, jnp.exp(1j * z / 2)]])
+
+            c = jnp.cos(x / 2)
+            s = jnp.sin(x / 2) * 1j
+            X_mat = jnp.array([[c, -s], [-s, c]])
+
+            qp.Hadamard(wires=9)
+            qp.QubitUnitary(Z_mat, wires=9)
+            qp.QubitUnitary(X_mat, wires=10)
+            qp.CNOT(wires=[10, 9])
+            return qp.expval(qp.PauliX(wires=9))
+
+        # Setting the dtype to complex64 causes the gradients to be complex...
+        angles = jnp.array(rot_angles, dtype=jnp.float64)
+
+        dev = qp.device("flagquantum.qubit", wires=[9, 10])
+
+        original_qnode = qp.QNode(original_qfunc_for_grad, dev, diff_method=diff_method)
+        original_result = original_qnode(angles)
+
+        transformed_qfunc = unitary_to_rot(qfunc_with_qubit_unitary)
+        transformed_qnode = qp.QNode(transformed_qfunc, dev, diff_method=diff_method)
+        transformed_result = transformed_qnode(angles)
+        assert qp.math.allclose(original_result, transformed_result)
+
+        original_grad = jax.grad(original_qnode)(angles)
+        transformed_grad = jax.grad(transformed_qnode)(angles)
+        assert qp.math.allclose(original_grad, transformed_grad, atol=1e-7)
+
+        # Check that we can also JIT
+        grad_of_jit = jax.grad(jax.jit(transformed_qnode))(angles)
+        jit_of_grad = jax.jit(jax.grad(transformed_qnode))(angles)
+        assert np.allclose(original_grad, jit_of_grad, atol=1e-7)
+        assert np.allclose(original_grad, grad_of_jit, atol=1e-7)
+
+
+test_two_qubit_unitaries = [
+    # A tensor product of two operations
+    [
+        [
+            0.51742037 - 0.16042302j,
+            0.07680202 - 0.28311161j,
+            0.66362912 - 0.19848275j,
+            0.10182857 - 0.36100112j,
+        ],
+        [
+            -0.29215476 - 0.02638805j,
+            0.33026208 - 0.42940231j,
+            -0.37321002 - 0.03748534j,
+            0.42777752 - 0.5447985j,
+        ],
+        [
+            -0.44919555 + 0.52727826j,
+            0.11071838 + 0.35837454j,
+            0.35541834 - 0.40882416j,
+            -0.0837747 - 0.28112725j,
+        ],
+        [
+            0.33365392 - 0.1713649j,
+            -0.06300143 + 0.6898042j,
+            -0.26227059 + 0.13139584j,
+            0.05467804 - 0.53895241j,
+        ],
+    ],
+    # Random U(4) element
+    [
+        [
+            -0.3391864 - 0.43678034j,
+            -0.47208404 + 0.56615881j,
+            -0.00288397 + 0.24379941j,
+            0.16979202 - 0.25000116j,
+        ],
+        [
+            0.0637868 + 0.3811654j,
+            0.1506196 + 0.12326944j,
+            -0.59267381 + 0.03717299j,
+            0.60727811 - 0.30221148j,
+        ],
+        [
+            -0.6438983 - 0.34218612j,
+            0.21084496 - 0.55082361j,
+            -0.27556931 - 0.01759285j,
+            -0.02951992 - 0.20813943j,
+        ],
+        [
+            -0.06525306 + 0.09415611j,
+            -0.04020311 - 0.2631363j,
+            0.71028402 - 0.08460563j,
+            0.55558715 - 0.30932357j,
+        ],
+    ],
+]
+
+
+@pytest.mark.parametrize("num_reps", [1, 2, 3, 4, 5])
+def test_unitary_to_rot_multiple_two_qubit(num_reps, seed):
+    """Test that numerous two-qubit unitaries can be decomposed sequentially."""
+
+    dev = qp.device("flagquantum.qubit", wires=2)
+
+    Us = unitary_group.rvs(4, size=num_reps, random_state=seed)
+    if num_reps == 1:
+        # Batch dim is squeezed away by rvs() for size = 1
+        Us = [Us]
+
+    def my_circuit():
+        for U in Us:
+            qp.QubitUnitary(U, wires=[0, 1])
+        return qp.expval(qp.PauliZ(0))
+
+    original_qnode = qp.QNode(my_circuit, dev)
+    transformed_qnode = qp.QNode(unitary_to_rot(my_circuit), dev)
+
+    original_matrix = qp.matrix(original_qnode)()
+    transformed_matrix = qp.matrix(transformed_qnode)()
+
+    assert check_matrix_equivalence(original_matrix, transformed_matrix, atol=1e-7)
+
+
+class TestTwoQubitUnitaryDifferentiability:
+    """Tests to ensure the transform is fully differentiable in all interfaces
+    when the circuit contains two-qubit QubitUnitary operations.
+
+    Note that we are not testing whether we can differentiate w.r.t. the two-qubit
+    unitary itself, but rather that the entire pipeline remains differentiable even
+    when we are decomposing two-qubit unitaries within.
+    """
+
+
+    @pytest.mark.autograd
+    @pytest.mark.parametrize("diff_method", ["parameter-shift", "backprop"])
+    def test_gradient_unitary_to_rot_two_qubit(self, diff_method):
+        """Tests differentiability in autograd interface."""
+        U0 = np.array(test_two_qubit_unitaries[0], requires_grad=False, dtype=np.complex128)
+        U1 = np.array(test_two_qubit_unitaries[1], requires_grad=False, dtype=np.complex128)
+
+        def two_qubit_decomp_qnode(x, y, z):
+            qp.RX(x, wires=0)
+            qp.RY(y, wires=1)
+            qp.QubitUnitary(U0, wires=[0, 1])
+            qp.RZ(z, wires=2)
+            qp.QubitUnitary(U1, wires=[1, 2])
+            return qp.expval(qp.PauliZ(0) @ qp.PauliZ(1) @ qp.PauliZ(2))
+
+        x = np.array(0.1, requires_grad=True)
+        y = np.array(0.2, requires_grad=True)
+        z = np.array(0.3, requires_grad=True)
+
+        dev = qp.device("flagquantum.qubit", wires=3)
+
+        original_qnode = qp.QNode(two_qubit_decomp_qnode, device=dev, diff_method=diff_method)
+
+        transformed_qfunc = unitary_to_rot(two_qubit_decomp_qnode)
+        transformed_qnode = qp.QNode(transformed_qfunc, dev, diff_method=diff_method)
+
+        assert qp.math.allclose(original_qnode(x, y, z), transformed_qnode(x, y, z))
+
+        tape = qp.workflow.construct_tape(transformed_qnode)(x, y, z)
+        assert len(tape.operations) == 29
+
+        original_grad = qp.grad(original_qnode)(x, y, z)
+        transformed_grad = qp.grad(transformed_qnode)(x, y, z)
+
+        assert qp.math.allclose(original_grad, transformed_grad, atol=1e-6)
+
+
+    @pytest.mark.torch
+    def test_gradient_unitary_to_rot_torch_two_qubit(self):
+        """Tests differentiability in torch interface."""
+        import torch
+
+        U0 = torch.tensor(test_two_qubit_unitaries[0], requires_grad=False, dtype=torch.complex128)
+        U1 = torch.tensor(test_two_qubit_unitaries[1], requires_grad=False, dtype=torch.complex128)
+
+        def two_qubit_decomp_qnode(x, y, z):
+            qp.RX(x, wires=0)
+            qp.RY(y, wires=1)
+            qp.QubitUnitary(U0, wires=[0, 1])
+            qp.RZ(z, wires=2)
+            qp.QubitUnitary(U1, wires=[1, 2])
+            return qp.expval(qp.PauliZ(0) @ qp.PauliZ(1) @ qp.PauliZ(2))
+
+        x = torch.tensor(0.1, requires_grad=True)
+        y = torch.tensor(0.2, requires_grad=True)
+        z = torch.tensor(0.3, requires_grad=True)
+
+        transformed_x = torch.tensor(0.1, requires_grad=True)
+        transformed_y = torch.tensor(0.2, requires_grad=True)
+        transformed_z = torch.tensor(0.3, requires_grad=True)
+
+        dev = qp.device("flagquantum.qubit", wires=3)
+
+        original_qnode = qp.QNode(
+            two_qubit_decomp_qnode, device=dev, interface="torch", diff_method="parameter-shift"
+        )
+
+        transformed_qfunc = unitary_to_rot(two_qubit_decomp_qnode)
+        transformed_qnode = qp.QNode(
+            transformed_qfunc, dev, interface="torch", diff_method="parameter-shift"
+        )
+
+        original_result = original_qnode(x, y, z)
+
+        transformed_result = transformed_qnode(transformed_x, transformed_y, transformed_z)
+
+        assert qp.math.allclose(original_result, transformed_result)
+
+        tape = qp.workflow.construct_tape(transformed_qnode)(
+            transformed_x, transformed_y, transformed_z
+        )
+        assert len(tape.operations) == 29
+
+        original_result.backward()
+        transformed_result.backward()
+
+        assert qp.math.allclose(x.grad, transformed_x.grad)
+
+
+    @pytest.mark.jax
+    @pytest.mark.parametrize("diff_method", ["parameter-shift", "backprop"])
+    def test_gradient_unitary_to_rot_two_qubit_jax(self, diff_method):
+        """Tests differentiability in jax interface."""
+        import jax
+        from jax import numpy as jnp
+
+        U0 = jnp.array(test_two_qubit_unitaries[0], dtype=jnp.complex128)
+        U1 = jnp.array(test_two_qubit_unitaries[1], dtype=jnp.complex128)
+
+        def two_qubit_decomp_qnode(x):
+            qp.RX(x, wires=0)
+            qp.QubitUnitary(U0, wires=[0, 1])
+            qp.QubitUnitary(U1, wires=[1, 2])
+            return qp.expval(qp.PauliZ(0) @ qp.PauliZ(1) @ qp.PauliZ(2))
+
+        x = jnp.array(0.1, dtype=jnp.float64)
+
+        dev = qp.device("flagquantum.qubit", wires=3)
+
+        original_qnode = qp.QNode(
+            two_qubit_decomp_qnode, device=dev, interface="jax", diff_method=diff_method
+        )
+
+        transformed_qfunc = unitary_to_rot(two_qubit_decomp_qnode)
+        transformed_qnode = qp.QNode(
+            transformed_qfunc, dev, interface="jax", diff_method=diff_method
+        )
+
+        assert qp.math.allclose(original_qnode(x), transformed_qnode(x))
+
+        tape = qp.workflow.construct_tape(transformed_qnode)(x)
+        assert len(tape.operations) == 27
+
+        original_grad = jax.grad(original_qnode, argnums=0)(x)
+        transformed_grad = jax.grad(transformed_qnode, argnums=0)(x)
+
+        assert qp.math.allclose(original_grad, transformed_grad, atol=1e-6)

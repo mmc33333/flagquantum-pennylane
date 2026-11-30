@@ -1,0 +1,3790 @@
+{
+  "pennylane/labs/tests/estimator_beta/test_estimate.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/labs/estimator_beta/test_estimate.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 20
+    }
+  },
+  "pennylane/labs/tests/profiler/test_profiler.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/labs/profiler/test_profiler.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 23
+    }
+  },
+  "pennylane/labs/tests/tcdq/test_iqp_expval.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/labs/tcdq/test_iqp_expval.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 8
+    }
+  },
+  "pennylane/labs/tests/tcdq/test_mmd_loss_pauli.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/labs/tcdq/test_mmd_loss_pauli.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 23
+    }
+  },
+  "pennylane/labs/tests/tcdq/test_qudit_expval.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/labs/tcdq/test_qudit_expval.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 34
+    }
+  },
+  "pennylane/labs/tests/transforms/test_select_pauli_rot_phase_gradient_transform.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/labs/transforms/test_select_pauli_rot_phase_gradient_transform.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 2
+    }
+  },
+  "tests/backline/test_device.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/backline/test_device.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 14
+    }
+  },
+  "tests/capture/autograph/test_autograph.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/autograph/test_autograph.py"
+    },
+    "functions": {
+      "cpu": 20,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 20
+    }
+  },
+  "tests/capture/autograph/test_autograph_for_loop.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/autograph/test_autograph_for_loop.py"
+    },
+    "functions": {
+      "cpu": 20,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 20
+    }
+  },
+  "tests/capture/autograph/test_autograph_item_assignment.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/autograph/test_autograph_item_assignment.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 8
+    }
+  },
+  "tests/capture/autograph/test_autograph_logical_ops.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/autograph/test_autograph_logical_ops.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 19
+    }
+  },
+  "tests/capture/autograph/test_autograph_while_loop.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/autograph/test_autograph_while_loop.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 9
+    }
+  },
+  "tests/capture/autograph/test_if_else.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/autograph/test_if_else.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 11
+    }
+  },
+  "tests/capture/gradients/test_capture_diff.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/gradients/test_capture_diff.py"
+    },
+    "functions": {
+      "cpu": 5,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 13
+    }
+  },
+  "tests/capture/test_base_interpreter.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/test_base_interpreter.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 25
+    }
+  },
+  "tests/capture/test_capture_cond.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/test_capture_cond.py"
+    },
+    "functions": {
+      "cpu": 8,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 58
+    }
+  },
+  "tests/capture/test_capture_for_loop.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/test_capture_for_loop.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 30
+    }
+  },
+  "tests/capture/test_capture_mid_measure.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/test_capture_mid_measure.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 9
+    }
+  },
+  "tests/capture/test_capture_pauli_measure.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/test_capture_pauli_measure.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/capture/test_capture_qnode.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/test_capture_qnode.py",
+      "deferred": "pennylane_deferred/capture/test_capture_qnode.py"
+    },
+    "functions": {
+      "cpu": 54,
+      "deferred": 1
+    },
+    "omitted": {
+      "no portable device identified": 1
+    }
+  },
+  "tests/capture/test_capture_transforms.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/test_capture_transforms.py",
+      "deferred": "pennylane_deferred/capture/test_capture_transforms.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 2
+    },
+    "omitted": {
+      "no execution entry": 5
+    }
+  },
+  "tests/capture/test_capture_while_loop.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/test_capture_while_loop.py"
+    },
+    "functions": {
+      "cpu": 5,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 23
+    }
+  },
+  "tests/capture/test_make_plxpr.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/test_make_plxpr.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/capture/test_measurements_capture.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/test_measurements_capture.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 28
+    }
+  },
+  "tests/capture/test_nested_plxpr.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/capture/test_nested_plxpr.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 29
+    }
+  },
+  "tests/circuit_graph/test_circuit_graph.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/circuit_graph/test_circuit_graph.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 26
+    }
+  },
+  "tests/circuit_graph/test_circuit_graph_hash.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/circuit_graph/test_circuit_graph_hash.py"
+    },
+    "functions": {
+      "cpu": 21,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/control_flow/test_for_loop.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/control_flow/test_for_loop.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 9
+    }
+  },
+  "tests/control_flow/test_while_loop.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/control_flow/test_while_loop.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 8
+    }
+  },
+  "tests/core/operator/test_core_operator.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/core/operator/test_core_operator.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 118
+    }
+  },
+  "tests/core/test_compile_pipeline.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/core/test_compile_pipeline.py"
+    },
+    "functions": {
+      "cpu": 12,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 102
+    }
+  },
+  "tests/core/test_cotransform_cache.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/core/test_cotransform_cache.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/core/test_measurements.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/core/test_measurements.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 28
+    }
+  },
+  "tests/core/test_transform.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/core/test_transform.py",
+      "deferred": "pennylane_deferred/core/test_transform.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 3
+    },
+    "omitted": {
+      "no execution entry": 29,
+      "no portable device identified": 1
+    }
+  },
+  "tests/debugging/test_debugger.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/debugging/test_debugger.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/debugging/test_PLDB.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/debugging/test_PLDB.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 15
+    }
+  },
+  "tests/debugging/test_snapshots.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/debugging/test_snapshots.py",
+      "deferred": "pennylane_deferred/debugging/test_snapshots.py"
+    },
+    "functions": {
+      "cpu": 11,
+      "deferred": 10
+    },
+    "omitted": {
+      "no execution entry": 4
+    }
+  },
+  "tests/decomposition/test_symbolic_decomposition.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/decomposition/test_symbolic_decomposition.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 37
+    }
+  },
+  "tests/docs/test_supported_confs.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/docs/test_supported_confs.py"
+    },
+    "functions": {
+      "cpu": 15,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/drawer/test_draw.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/drawer/test_draw.py",
+      "deferred": "pennylane_deferred/drawer/test_draw.py"
+    },
+    "functions": {
+      "cpu": 28,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 47
+    }
+  },
+  "tests/drawer/test_draw_catalyst.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/drawer/test_draw_catalyst.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 10
+    },
+    "omitted": {}
+  },
+  "tests/drawer/test_draw_mpl.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/drawer/test_draw_mpl.py"
+    },
+    "functions": {
+      "cpu": 31,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 4
+    }
+  },
+  "tests/drawer/test_label.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/drawer/test_label.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 6
+    }
+  },
+  "tests/estimator/templates/test_estimator_subroutines.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/estimator/templates/test_estimator_subroutines.py",
+      "deferred": "pennylane_deferred/estimator/templates/test_estimator_subroutines.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 112
+    }
+  },
+  "tests/estimator/test_estimator_estimate.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/estimator/test_estimator_estimate.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 25
+    }
+  },
+  "tests/ftqc/test_cond_measure.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ftqc/test_cond_measure.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 8
+    }
+  },
+  "tests/ftqc/test_decomposition.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ftqc/test_decomposition.py",
+      "deferred": "pennylane_deferred/ftqc/test_decomposition.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 5
+    },
+    "omitted": {
+      "no execution entry": 14
+    }
+  },
+  "tests/ftqc/test_ftqc_graph_state_prep.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ftqc/test_ftqc_graph_state_prep.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 10
+    }
+  },
+  "tests/ftqc/test_mbqc_gates.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ftqc/test_mbqc_gates.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/ftqc/test_operations.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ftqc/test_operations.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 3
+    }
+  },
+  "tests/ftqc/test_parametric_mid_measure.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ftqc/test_parametric_mid_measure.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 31
+    }
+  },
+  "tests/ftqc/test_qubit_graph.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ftqc/test_qubit_graph.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 38
+    }
+  },
+  "tests/gpu/test_gpu_torch.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/gpu/test_gpu_torch.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 8
+    },
+    "omitted": {
+      "no execution entry": 2
+    }
+  },
+  "tests/gradients/core/test_adjoint_diff.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/gradients/core/test_adjoint_diff.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 8
+    },
+    "omitted": {
+      "no execution entry": 9
+    }
+  },
+  "tests/gradients/core/test_adjoint_metric_tensor.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/gradients/core/test_adjoint_metric_tensor.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/gradients/core/test_fisher.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/gradients/core/test_fisher.py",
+      "deferred": "pennylane_deferred/gradients/core/test_fisher.py"
+    },
+    "functions": {
+      "cpu": 15,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 3
+    }
+  },
+  "tests/gradients/core/test_gradient_transform.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/gradients/core/test_gradient_transform.py"
+    },
+    "functions": {
+      "cpu": 22,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 11
+    }
+  },
+  "tests/gradients/core/test_hadamard_gradient.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/gradients/core/test_hadamard_gradient.py"
+    },
+    "functions": {
+      "cpu": 35,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 25
+    }
+  },
+  "tests/gradients/core/test_jvp.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/gradients/core/test_jvp.py"
+    },
+    "functions": {
+      "cpu": 13,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 20
+    }
+  },
+  "tests/gradients/core/test_metric_tensor.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/gradients/core/test_metric_tensor.py",
+      "deferred": "pennylane_deferred/gradients/core/test_metric_tensor.py"
+    },
+    "functions": {
+      "cpu": 27,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 17
+    }
+  },
+  "tests/gradients/core/test_vjp.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/gradients/core/test_vjp.py"
+    },
+    "functions": {
+      "cpu": 11,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 17
+    }
+  },
+  "tests/gradients/finite_diff/test_finite_difference.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/gradients/finite_diff/test_finite_difference.py",
+      "deferred": "pennylane_deferred/gradients/finite_diff/test_finite_difference.py"
+    },
+    "functions": {
+      "cpu": 29,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 13
+    }
+  },
+  "tests/gradients/finite_diff/test_finite_difference_shot_vec.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/gradients/finite_diff/test_finite_difference_shot_vec.py",
+      "deferred": "pennylane_deferred/gradients/finite_diff/test_finite_difference_shot_vec.py"
+    },
+    "functions": {
+      "cpu": 29,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/gradients/finite_diff/test_spsa_gradient.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/gradients/finite_diff/test_spsa_gradient.py",
+      "deferred": "pennylane_deferred/gradients/finite_diff/test_spsa_gradient.py"
+    },
+    "functions": {
+      "cpu": 27,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 7
+    }
+  },
+  "tests/gradients/finite_diff/test_spsa_gradient_shot_vec.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/gradients/finite_diff/test_spsa_gradient_shot_vec.py",
+      "deferred": "pennylane_deferred/gradients/finite_diff/test_spsa_gradient_shot_vec.py"
+    },
+    "functions": {
+      "cpu": 28,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/gradients/parameter_shift/test_parameter_shift.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/gradients/parameter_shift/test_parameter_shift.py",
+      "deferred": "pennylane_deferred/gradients/parameter_shift/test_parameter_shift.py"
+    },
+    "functions": {
+      "cpu": 121,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 29
+    }
+  },
+  "tests/gradients/parameter_shift/test_parameter_shift_hessian.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/gradients/parameter_shift/test_parameter_shift_hessian.py"
+    },
+    "functions": {
+      "cpu": 56,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 22
+    }
+  },
+  "tests/gradients/parameter_shift/test_parameter_shift_shot_vec.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/gradients/parameter_shift/test_parameter_shift_shot_vec.py",
+      "deferred": "pennylane_deferred/gradients/parameter_shift/test_parameter_shift_shot_vec.py"
+    },
+    "functions": {
+      "cpu": 45,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 2
+    }
+  },
+  "tests/io/qasm_interpreter/test_interpreter.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/io/qasm_interpreter/test_interpreter.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 73
+    }
+  },
+  "tests/io/test_io.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/io/test_io.py"
+    },
+    "functions": {
+      "cpu": 8,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 9
+    }
+  },
+  "tests/io/test_qasm.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/io/test_qasm.py",
+      "deferred": "pennylane_deferred/io/test_qasm.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 2
+    },
+    "omitted": {
+      "no execution entry": 20
+    }
+  },
+  "tests/logging/test_logging_autograd.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/logging/test_logging_autograd.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/math/test_functions.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/math/test_functions.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 157
+    }
+  },
+  "tests/math/test_iqp_expval.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/math/test_iqp_expval.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/math/test_is_independent.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/math/test_is_independent.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 12
+    }
+  },
+  "tests/measurements/test_classical_shadow.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/measurements/test_classical_shadow.py",
+      "deferred": "pennylane_deferred/measurements/test_classical_shadow.py"
+    },
+    "functions": {
+      "cpu": 20,
+      "deferred": 2
+    },
+    "omitted": {
+      "no execution entry": 22
+    }
+  },
+  "tests/measurements/test_counts.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/measurements/test_counts.py"
+    },
+    "functions": {
+      "cpu": 28,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 33
+    }
+  },
+  "tests/measurements/test_expval.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/measurements/test_expval.py",
+      "deferred": "pennylane_deferred/measurements/test_expval.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 15,
+      "default simulator internals": 1
+    }
+  },
+  "tests/measurements/test_measurements_legacy.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/measurements/test_measurements_legacy.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 8
+    },
+    "omitted": {}
+  },
+  "tests/measurements/test_mutual_info.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/measurements/test_mutual_info.py"
+    },
+    "functions": {
+      "cpu": 12,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 9
+    }
+  },
+  "tests/measurements/test_null_measurement.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/measurements/test_null_measurement.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 2
+    }
+  },
+  "tests/measurements/test_probs.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/measurements/test_probs.py"
+    },
+    "functions": {
+      "cpu": 24,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 18
+    }
+  },
+  "tests/measurements/test_purity_measurement.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/measurements/test_purity_measurement.py"
+    },
+    "functions": {
+      "cpu": 11,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 4
+    }
+  },
+  "tests/measurements/test_sample.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/measurements/test_sample.py"
+    },
+    "functions": {
+      "cpu": 19,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 18
+    }
+  },
+  "tests/measurements/test_state.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/measurements/test_state.py",
+      "deferred": "pennylane_deferred/measurements/test_state.py"
+    },
+    "functions": {
+      "cpu": 33,
+      "deferred": 3
+    },
+    "omitted": {
+      "no execution entry": 14
+    }
+  },
+  "tests/measurements/test_var.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/measurements/test_var.py"
+    },
+    "functions": {
+      "cpu": 5,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 7
+    }
+  },
+  "tests/measurements/test_vn_entropy.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/measurements/test_vn_entropy.py"
+    },
+    "functions": {
+      "cpu": 12,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 4
+    }
+  },
+  "tests/noise/test_add_noise.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/noise/test_add_noise.py",
+      "deferred": "pennylane_deferred/noise/test_add_noise.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 2
+    },
+    "omitted": {
+      "no execution entry": 3,
+      "default simulator internals": 6
+    }
+  },
+  "tests/noise/test_insert_ops.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/noise/test_insert_ops.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 12
+    }
+  },
+  "tests/noise/test_mitigate.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/noise/test_mitigate.py",
+      "deferred": "pennylane_deferred/noise/test_mitigate.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 12
+    },
+    "omitted": {
+      "no execution entry": 9
+    }
+  },
+  "tests/numpy/test_numpy_wrapper.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/numpy/test_numpy_wrapper.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 34
+    }
+  },
+  "tests/ops/functions/test_eigvals.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/functions/test_eigvals.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 24
+    }
+  },
+  "tests/ops/functions/test_iterative_qpe.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/functions/test_iterative_qpe.py",
+      "deferred": "pennylane_deferred/ops/functions/test_iterative_qpe.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 6
+    }
+  },
+  "tests/ops/functions/test_map_wires.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/functions/test_map_wires.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 6
+    }
+  },
+  "tests/ops/functions/test_matrix.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/functions/test_matrix.py",
+      "deferred": "pennylane_deferred/ops/functions/test_matrix.py"
+    },
+    "functions": {
+      "cpu": 8,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 48
+    }
+  },
+  "tests/ops/functions/test_simplify.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/functions/test_simplify.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 5
+    }
+  },
+  "tests/ops/op_math/decompositions/test_ross_selinger.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/ops/op_math/decompositions/test_ross_selinger.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 2
+    },
+    "omitted": {
+      "no execution entry": 5
+    }
+  },
+  "tests/ops/op_math/test_adjoint.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/op_math/test_adjoint.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 73
+    }
+  },
+  "tests/ops/op_math/test_adjoint2.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/ops/op_math/test_adjoint2.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 10
+    }
+  },
+  "tests/ops/op_math/test_change_op_basis.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/op_math/test_change_op_basis.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 32
+    }
+  },
+  "tests/ops/op_math/test_change_op_basis2.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/op_math/test_change_op_basis2.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 42
+    }
+  },
+  "tests/ops/op_math/test_condition.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/op_math/test_condition.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 33
+    }
+  },
+  "tests/ops/op_math/test_controlled.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/op_math/test_controlled.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 111
+    }
+  },
+  "tests/ops/op_math/test_controlled2.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/ops/op_math/test_controlled2.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 30
+    }
+  },
+  "tests/ops/op_math/test_controlled_decompositions.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/op_math/test_controlled_decompositions.py",
+      "deferred": "pennylane_deferred/ops/op_math/test_controlled_decompositions.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 23
+    }
+  },
+  "tests/ops/op_math/test_controlled_ops.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/op_math/test_controlled_ops.py",
+      "deferred": "pennylane_deferred/ops/op_math/test_controlled_ops.py"
+    },
+    "functions": {
+      "cpu": 5,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 27
+    }
+  },
+  "tests/ops/op_math/test_decompositions.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/op_math/test_decompositions.py",
+      "deferred": "pennylane_deferred/ops/op_math/test_decompositions.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 35
+    }
+  },
+  "tests/ops/op_math/test_evolution.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/op_math/test_evolution.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 21
+    }
+  },
+  "tests/ops/op_math/test_exp.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/op_math/test_exp.py",
+      "deferred": "pennylane_deferred/ops/op_math/test_exp.py"
+    },
+    "functions": {
+      "cpu": 9,
+      "deferred": 2
+    },
+    "omitted": {
+      "no execution entry": 57
+    }
+  },
+  "tests/ops/op_math/test_linear_combination.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/op_math/test_linear_combination.py"
+    },
+    "functions": {
+      "cpu": 11,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 66
+    }
+  },
+  "tests/ops/op_math/test_pow_op.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/op_math/test_pow_op.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 75
+    }
+  },
+  "tests/ops/op_math/test_prod.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/op_math/test_prod.py",
+      "deferred": "pennylane_deferred/ops/op_math/test_prod.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 98
+    }
+  },
+  "tests/ops/op_math/test_sprod.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/op_math/test_sprod.py"
+    },
+    "functions": {
+      "cpu": 9,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 64
+    }
+  },
+  "tests/ops/op_math/test_sum.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/op_math/test_sum.py"
+    },
+    "functions": {
+      "cpu": 8,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 70
+    }
+  },
+  "tests/ops/qubit/test_arithmetic_ops.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/qubit/test_arithmetic_ops.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 19
+    }
+  },
+  "tests/ops/qubit/test_matrix_ops.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/qubit/test_matrix_ops.py"
+    },
+    "functions": {
+      "cpu": 8,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 83
+    }
+  },
+  "tests/ops/qubit/test_non_parametric_ops.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/qubit/test_non_parametric_ops.py",
+      "deferred": "pennylane_deferred/ops/qubit/test_non_parametric_ops.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 3
+    },
+    "omitted": {
+      "no execution entry": 85
+    }
+  },
+  "tests/ops/qubit/test_observables.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/qubit/test_observables.py"
+    },
+    "functions": {
+      "cpu": 5,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 54
+    }
+  },
+  "tests/ops/qubit/test_parametric_ops.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/qubit/test_parametric_ops.py",
+      "deferred": "pennylane_deferred/ops/qubit/test_parametric_ops.py"
+    },
+    "functions": {
+      "cpu": 29,
+      "deferred": 4
+    },
+    "omitted": {
+      "no execution entry": 136
+    }
+  },
+  "tests/ops/qubit/test_qchem_ops.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/qubit/test_qchem_ops.py"
+    },
+    "functions": {
+      "cpu": 19,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 60
+    }
+  },
+  "tests/ops/qubit/test_sparse.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/qubit/test_sparse.py"
+    },
+    "functions": {
+      "cpu": 5,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 8
+    }
+  },
+  "tests/ops/qubit/test_special_unitary.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/qubit/test_special_unitary.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 40,
+      "no portable device identified": 4
+    }
+  },
+  "tests/ops/qubit/test_state_prep.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/qubit/test_state_prep.py",
+      "deferred": "pennylane_deferred/ops/qubit/test_state_prep.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 3
+    },
+    "omitted": {
+      "no execution entry": 39
+    }
+  },
+  "tests/ops/test_channel_ops.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/test_channel_ops.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 61
+    }
+  },
+  "tests/ops/test_meta.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/ops/test_meta.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 16
+    }
+  },
+  "tests/ops/test_mid_measure.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/ops/test_mid_measure.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 56
+    }
+  },
+  "tests/ops/test_pauli_measure.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/ops/test_pauli_measure.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 5
+    }
+  },
+  "tests/optimize/test_adaptive.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/optimize/test_adaptive.py"
+    },
+    "functions": {
+      "cpu": 8,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/optimize/test_gradient_descent.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/optimize/test_gradient_descent.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 6
+    }
+  },
+  "tests/optimize/test_momentum_qng.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/optimize/test_momentum_qng.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 2
+    }
+  },
+  "tests/optimize/test_momentum_qng_qjit.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/optimize/test_momentum_qng_qjit.py",
+      "deferred": "pennylane_deferred/optimize/test_momentum_qng_qjit.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 3
+    }
+  },
+  "tests/optimize/test_nesterov_momentum.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/optimize/test_nesterov_momentum.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 3
+    }
+  },
+  "tests/optimize/test_optimize.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/optimize/test_optimize.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 4
+    }
+  },
+  "tests/optimize/test_optimize_shot_adaptive.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/optimize/test_optimize_shot_adaptive.py"
+    },
+    "functions": {
+      "cpu": 16,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/optimize/test_qng.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/optimize/test_qng.py"
+    },
+    "functions": {
+      "cpu": 9,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 7
+    }
+  },
+  "tests/optimize/test_qng_qjit.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/optimize/test_qng_qjit.py",
+      "deferred": "pennylane_deferred/optimize/test_qng_qjit.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 3
+    }
+  },
+  "tests/optimize/test_qnspsa.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/optimize/test_qnspsa.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/optimize/test_reconstruct.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/optimize/test_reconstruct.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 17
+    }
+  },
+  "tests/optimize/test_riemannian_gradient_optimizer.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/optimize/test_riemannian_gradient_optimizer.py"
+    },
+    "functions": {
+      "cpu": 16,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/optimize/test_rotoselect.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/optimize/test_rotoselect.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/optimize/test_rotosolve.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/optimize/test_rotosolve.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 9
+    }
+  },
+  "tests/optimize/test_spsa.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/optimize/test_spsa.py",
+      "deferred": "pennylane_deferred/optimize/test_spsa.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 7
+    }
+  },
+  "tests/pauli/test_conversion.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/pauli/test_conversion.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 54
+    }
+  },
+  "tests/qchem/openfermion_pyscf_tests/test_convert.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/qchem/openfermion_pyscf_tests/test_convert.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 24,
+      "no portable device identified": 11
+    }
+  },
+  "tests/qchem/openfermion_pyscf_tests/test_dipole_of.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/qchem/openfermion_pyscf_tests/test_dipole_of.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 2
+    }
+  },
+  "tests/qchem/test_dipole.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/qchem/test_dipole.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 5
+    }
+  },
+  "tests/qchem/test_hamiltonians.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/qchem/test_hamiltonians.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 7
+    }
+  },
+  "tests/qchem/test_structure.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/qchem/test_structure.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 12
+    }
+  },
+  "tests/resource/test_analyze.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/resource/test_analyze.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 17
+    },
+    "omitted": {
+      "no portable device identified": 13
+    }
+  },
+  "tests/resource/test_estimate.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/resource/test_estimate.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 34
+    },
+    "omitted": {}
+  },
+  "tests/resource/test_mlir_specs.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/resource/test_mlir_specs.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 1
+    },
+    "omitted": {}
+  },
+  "tests/resource/test_specs.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/resource/test_specs.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 66
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/resource/test_track.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/resource/test_track.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 10
+    },
+    "omitted": {}
+  },
+  "tests/shadow/test_shadow_class.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/shadow/test_shadow_class.py"
+    },
+    "functions": {
+      "cpu": 15,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 6
+    }
+  },
+  "tests/shadow/test_shadow_entropies.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/shadow/test_shadow_entropies.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/shadow/test_shadow_transforms.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/shadow/test_shadow_transforms.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/tape/test_plxpr_conversion.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/tape/test_plxpr_conversion.py"
+    },
+    "functions": {
+      "cpu": 5,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 12
+    }
+  },
+  "tests/tape/test_tape.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/tape/test_tape.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 53
+    }
+  },
+  "tests/templates/embeddings/test_amplitude.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/embeddings/test_amplitude.py"
+    },
+    "functions": {
+      "cpu": 20,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 4
+    }
+  },
+  "tests/templates/embeddings/test_angle.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/embeddings/test_angle.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 7
+    }
+  },
+  "tests/templates/embeddings/test_basis.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/embeddings/test_basis.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 3
+    }
+  },
+  "tests/templates/embeddings/test_iqp_emb.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/embeddings/test_iqp_emb.py"
+    },
+    "functions": {
+      "cpu": 8,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 10
+    }
+  },
+  "tests/templates/embeddings/test_qaoa_emb.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/embeddings/test_qaoa_emb.py"
+    },
+    "functions": {
+      "cpu": 13,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 8
+    }
+  },
+  "tests/templates/layers/test_basic_entangler.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/layers/test_basic_entangler.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 5
+    }
+  },
+  "tests/templates/layers/test_gate_fabric.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/layers/test_gate_fabric.py"
+    },
+    "functions": {
+      "cpu": 8,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 6
+    }
+  },
+  "tests/templates/layers/test_particle_conserving_u1.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/layers/test_particle_conserving_u1.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 5
+    }
+  },
+  "tests/templates/layers/test_particle_conserving_u2.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/layers/test_particle_conserving_u2.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 5
+    }
+  },
+  "tests/templates/layers/test_random.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/layers/test_random.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 9
+    }
+  },
+  "tests/templates/layers/test_simplified_twodesign.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/layers/test_simplified_twodesign.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 5
+    }
+  },
+  "tests/templates/layers/test_strongly_entangling.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/layers/test_strongly_entangling.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 6
+    }
+  },
+  "tests/templates/state_preparations/test_arbitrary_state_prep.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/state_preparations/test_arbitrary_state_prep.py"
+    },
+    "functions": {
+      "cpu": 9,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 6
+    }
+  },
+  "tests/templates/state_preparations/test_cosine_window.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/state_preparations/test_cosine_window.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 9
+    }
+  },
+  "tests/templates/state_preparations/test_mottonen_state_prep.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/state_preparations/test_mottonen_state_prep.py"
+    },
+    "functions": {
+      "cpu": 12,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 14
+    }
+  },
+  "tests/templates/state_preparations/test_multiplexer_state_prep.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/state_preparations/test_multiplexer_state_prep.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 6
+    }
+  },
+  "tests/templates/state_preparations/test_partial_unary.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/state_preparations/test_partial_unary.py",
+      "deferred": "pennylane_deferred/templates/state_preparations/test_partial_unary.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 2
+    },
+    "omitted": {
+      "no execution entry": 19
+    }
+  },
+  "tests/templates/state_preparations/test_phase_gradient.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/state_preparations/test_phase_gradient.py",
+      "deferred": "pennylane_deferred/templates/state_preparations/test_phase_gradient.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 11
+    }
+  },
+  "tests/templates/state_preparations/test_qrom_state_prep.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/state_preparations/test_qrom_state_prep.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 4
+    }
+  },
+  "tests/templates/state_preparations/test_state_prep_mps.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/state_preparations/test_state_prep_mps.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 10
+    }
+  },
+  "tests/templates/state_preparations/test_sum_of_slaters.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/templates/state_preparations/test_sum_of_slaters.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 3
+    },
+    "omitted": {
+      "no execution entry": 22
+    }
+  },
+  "tests/templates/state_preparations/test_superposition.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/state_preparations/test_superposition.py"
+    },
+    "functions": {
+      "cpu": 5,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 6
+    }
+  },
+  "tests/templates/subroutines/arithmetic/test_adder.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/arithmetic/test_adder.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 9
+    }
+  },
+  "tests/templates/subroutines/arithmetic/test_incrementer.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/arithmetic/test_incrementer.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 4
+    }
+  },
+  "tests/templates/subroutines/arithmetic/test_left_classical_comparator.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/arithmetic/test_left_classical_comparator.py",
+      "deferred": "pennylane_deferred/templates/subroutines/arithmetic/test_left_classical_comparator.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 3
+    },
+    "omitted": {
+      "no execution entry": 4
+    }
+  },
+  "tests/templates/subroutines/arithmetic/test_left_quantum_comparator.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/arithmetic/test_left_quantum_comparator.py",
+      "deferred": "pennylane_deferred/templates/subroutines/arithmetic/test_left_quantum_comparator.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 2
+    }
+  },
+  "tests/templates/subroutines/arithmetic/test_mod_exp.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/arithmetic/test_mod_exp.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 5
+    }
+  },
+  "tests/templates/subroutines/arithmetic/test_multiplier.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/arithmetic/test_multiplier.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 4
+    }
+  },
+  "tests/templates/subroutines/arithmetic/test_out_adder.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/arithmetic/test_out_adder.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 7
+    }
+  },
+  "tests/templates/subroutines/arithmetic/test_out_multiplier.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/arithmetic/test_out_multiplier.py",
+      "deferred": "pennylane_deferred/templates/subroutines/arithmetic/test_out_multiplier.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 13
+    }
+  },
+  "tests/templates/subroutines/arithmetic/test_out_poly.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/arithmetic/test_out_poly.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 7
+    }
+  },
+  "tests/templates/subroutines/arithmetic/test_out_square.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/templates/subroutines/arithmetic/test_out_square.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 2
+    },
+    "omitted": {
+      "no execution entry": 13
+    }
+  },
+  "tests/templates/subroutines/arithmetic/test_phase_adder.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/arithmetic/test_phase_adder.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 12
+    }
+  },
+  "tests/templates/subroutines/arithmetic/test_semi_adder.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/arithmetic/test_semi_adder.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 8
+    }
+  },
+  "tests/templates/subroutines/arithmetic/test_signed_out_multiplier.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/arithmetic/test_signed_out_multiplier.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 7
+    }
+  },
+  "tests/templates/subroutines/arithmetic/test_signed_out_square.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/templates/subroutines/arithmetic/test_signed_out_square.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 2
+    },
+    "omitted": {
+      "no execution entry": 11
+    }
+  },
+  "tests/templates/subroutines/arithmetic/test_temporary_and.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/arithmetic/test_temporary_and.py",
+      "deferred": "pennylane_deferred/templates/subroutines/arithmetic/test_temporary_and.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 2
+    },
+    "omitted": {
+      "no execution entry": 8
+    }
+  },
+  "tests/templates/subroutines/qchem/test_all_singles_doubles.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/qchem/test_all_singles_doubles.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 4
+    }
+  },
+  "tests/templates/subroutines/qchem/test_basis_rotation.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/qchem/test_basis_rotation.py",
+      "deferred": "pennylane_deferred/templates/subroutines/qchem/test_basis_rotation.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 12
+    }
+  },
+  "tests/templates/subroutines/qchem/test_double_excitation.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/qchem/test_double_excitation.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 3
+    }
+  },
+  "tests/templates/subroutines/qchem/test_kupccgsd.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/qchem/test_kupccgsd.py"
+    },
+    "functions": {
+      "cpu": 9,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 6
+    }
+  },
+  "tests/templates/subroutines/qchem/test_single_excitation.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/qchem/test_single_excitation.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 3
+    }
+  },
+  "tests/templates/subroutines/qchem/test_uccsd.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/qchem/test_uccsd.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 3
+    }
+  },
+  "tests/templates/subroutines/test_alias_sampling.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_alias_sampling.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 25
+    }
+  },
+  "tests/templates/subroutines/test_alias_sampling_thc.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_alias_sampling_thc.py",
+      "deferred": "pennylane_deferred/templates/subroutines/test_alias_sampling_thc.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 21
+    }
+  },
+  "tests/templates/subroutines/test_amplitude_amplification.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_amplitude_amplification.py",
+      "deferred": "pennylane_deferred/templates/subroutines/test_amplitude_amplification.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 5
+    }
+  },
+  "tests/templates/subroutines/test_aqft.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_aqft.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 9
+    }
+  },
+  "tests/templates/subroutines/test_arbitrary_unitary.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_arbitrary_unitary.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 8
+    }
+  },
+  "tests/templates/subroutines/test_controlled_sequence.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_controlled_sequence.py"
+    },
+    "functions": {
+      "cpu": 9,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 15
+    }
+  },
+  "tests/templates/subroutines/test_fable.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_fable.py",
+      "deferred": "pennylane_deferred/templates/subroutines/test_fable.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 12
+    }
+  },
+  "tests/templates/subroutines/test_ffft.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_ffft.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 5
+    }
+  },
+  "tests/templates/subroutines/test_flip_sign.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_flip_sign.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 9
+    }
+  },
+  "tests/templates/subroutines/test_gqsp.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_gqsp.py"
+    },
+    "functions": {
+      "cpu": 5,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 11
+    }
+  },
+  "tests/templates/subroutines/test_grover.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_grover.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 11
+    }
+  },
+  "tests/templates/subroutines/test_hilbert_schmidt.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_hilbert_schmidt.py"
+    },
+    "functions": {
+      "cpu": 12,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 21
+    }
+  },
+  "tests/templates/subroutines/test_iqp.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/templates/subroutines/test_iqp.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 12
+    }
+  },
+  "tests/templates/subroutines/test_multix.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_multix.py",
+      "deferred": "pennylane_deferred/templates/subroutines/test_multix.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 3
+    },
+    "omitted": {
+      "no execution entry": 30
+    }
+  },
+  "tests/templates/subroutines/test_one_body_block_encoding.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_one_body_block_encoding.py"
+    },
+    "functions": {
+      "cpu": 5,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 15
+    }
+  },
+  "tests/templates/subroutines/test_permute.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_permute.py"
+    },
+    "functions": {
+      "cpu": 8,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 9
+    }
+  },
+  "tests/templates/subroutines/test_prepselprep.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/templates/subroutines/test_prepselprep.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 4
+    },
+    "omitted": {
+      "no execution entry": 11
+    }
+  },
+  "tests/templates/subroutines/test_qft.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_qft.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 5
+    }
+  },
+  "tests/templates/subroutines/test_qmc.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_qmc.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 16
+    }
+  },
+  "tests/templates/subroutines/test_qpe.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_qpe.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 5
+    }
+  },
+  "tests/templates/subroutines/test_qram.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_qram.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 11
+    }
+  },
+  "tests/templates/subroutines/test_qrom.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_qrom.py",
+      "deferred": "pennylane_deferred/templates/subroutines/test_qrom.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 5
+    },
+    "omitted": {
+      "no execution entry": 27
+    }
+  },
+  "tests/templates/subroutines/test_qsvt.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_qsvt.py"
+    },
+    "functions": {
+      "cpu": 9,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 34
+    }
+  },
+  "tests/templates/subroutines/test_qsvt_optax.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_qsvt_optax.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 8
+    }
+  },
+  "tests/templates/subroutines/test_qubitization.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_qubitization.py",
+      "deferred": "pennylane_deferred/templates/subroutines/test_qubitization.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 6
+    }
+  },
+  "tests/templates/subroutines/test_qubitization_thc.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_qubitization_thc.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 5
+    }
+  },
+  "tests/templates/subroutines/test_reflection.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_reflection.py",
+      "deferred": "pennylane_deferred/templates/subroutines/test_reflection.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 6
+    }
+  },
+  "tests/templates/subroutines/test_select.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_select.py",
+      "deferred": "pennylane_deferred/templates/subroutines/test_select.py"
+    },
+    "functions": {
+      "cpu": 9,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 34
+    }
+  },
+  "tests/templates/subroutines/test_select_pauli_rot.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_select_pauli_rot.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 8
+    }
+  },
+  "tests/templates/subroutines/test_select_thc.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_select_thc.py"
+    },
+    "functions": {
+      "cpu": 12,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 21
+    }
+  },
+  "tests/templates/subroutines/test_superposition_thc.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/test_superposition_thc.py",
+      "deferred": "pennylane_deferred/templates/subroutines/test_superposition_thc.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 3
+    },
+    "omitted": {
+      "no execution entry": 2
+    }
+  },
+  "tests/templates/subroutines/time_evolution/test_approx_time_evolution.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/time_evolution/test_approx_time_evolution.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 6
+    }
+  },
+  "tests/templates/subroutines/time_evolution/test_commuting_evolution.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/time_evolution/test_commuting_evolution.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 9
+    }
+  },
+  "tests/templates/subroutines/time_evolution/test_qdrift.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/time_evolution/test_qdrift.py",
+      "deferred": "pennylane_deferred/templates/subroutines/time_evolution/test_qdrift.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 5
+    },
+    "omitted": {
+      "no execution entry": 10
+    }
+  },
+  "tests/templates/subroutines/time_evolution/test_trotter.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/time_evolution/test_trotter.py",
+      "deferred": "pennylane_deferred/templates/subroutines/time_evolution/test_trotter.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 8
+    },
+    "omitted": {
+      "no execution entry": 25
+    }
+  },
+  "tests/templates/subroutines/time_evolution/test_trotter_cdf.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/templates/subroutines/time_evolution/test_trotter_cdf.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 3
+    },
+    "omitted": {
+      "no execution entry": 36
+    }
+  },
+  "tests/templates/subroutines/time_evolution/test_trotter_cgf.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/templates/subroutines/time_evolution/test_trotter_cgf.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 25
+    }
+  },
+  "tests/templates/subroutines/time_evolution/test_trotter_vibronic.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/subroutines/time_evolution/test_trotter_vibronic.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 40
+    }
+  },
+  "tests/templates/swapnetworks/test_ccl2.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/swapnetworks/test_ccl2.py"
+    },
+    "functions": {
+      "cpu": 9,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 6
+    }
+  },
+  "tests/templates/tensornetworks/test_MERA.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/tensornetworks/test_MERA.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 12
+    }
+  },
+  "tests/templates/tensornetworks/test_MPS.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/tensornetworks/test_MPS.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 13
+    }
+  },
+  "tests/templates/tensornetworks/test_TTN.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/tensornetworks/test_TTN.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 12
+    }
+  },
+  "tests/templates/test_subroutine.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/templates/test_subroutine.py",
+      "deferred": "pennylane_deferred/templates/test_subroutine.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 3
+    },
+    "omitted": {
+      "no execution entry": 47
+    }
+  },
+  "tests/test_allocation.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/test_allocation.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 28
+    }
+  },
+  "tests/test_compiler.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/test_compiler.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 30
+    },
+    "omitted": {
+      "no execution entry": 16
+    }
+  },
+  "tests/test_queuing.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/test_queuing.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 22
+    }
+  },
+  "tests/test_return_types.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/test_return_types.py"
+    },
+    "functions": {
+      "cpu": 36,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/test_return_types_legacy.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/test_return_types_legacy.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 36
+    },
+    "omitted": {}
+  },
+  "tests/test_return_types_qnode.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/test_return_types_qnode.py"
+    },
+    "functions": {
+      "cpu": 87,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/test_tensor_measurements.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/test_tensor_measurements.py"
+    },
+    "functions": {
+      "cpu": 16,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/test_vqe.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/test_vqe.py",
+      "deferred": "pennylane_deferred/test_vqe.py"
+    },
+    "functions": {
+      "cpu": 22,
+      "deferred": 1
+    },
+    "omitted": {}
+  },
+  "tests/testing/test_capture.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/testing/test_capture.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 19
+    }
+  },
+  "tests/transforms/decompositions/test_cliffordt_transform.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/decompositions/test_cliffordt_transform.py",
+      "deferred": "pennylane_deferred/transforms/decompositions/test_cliffordt_transform.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 5
+    },
+    "omitted": {
+      "no execution entry": 14
+    }
+  },
+  "tests/transforms/decompositions/test_crz_phase_gradient.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/decompositions/test_crz_phase_gradient.py",
+      "deferred": "pennylane_deferred/transforms/decompositions/test_crz_phase_gradient.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 2
+    },
+    "omitted": {
+      "no execution entry": 3
+    }
+  },
+  "tests/transforms/decompositions/test_gridsynth.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/transforms/decompositions/test_gridsynth.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 2
+    },
+    "omitted": {
+      "no execution entry": 4
+    }
+  },
+  "tests/transforms/decompositions/test_phase_gradient_state_prep_decomp.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/decompositions/test_phase_gradient_state_prep_decomp.py",
+      "deferred": "pennylane_deferred/transforms/decompositions/test_phase_gradient_state_prep_decomp.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 3
+    },
+    "omitted": {
+      "no execution entry": 11
+    }
+  },
+  "tests/transforms/decompositions/test_rz_phase_gradient.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/decompositions/test_rz_phase_gradient.py",
+      "deferred": "pennylane_deferred/transforms/decompositions/test_rz_phase_gradient.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 3
+    },
+    "omitted": {
+      "no execution entry": 9
+    }
+  },
+  "tests/transforms/decompositions/test_select_pauli_rot_phase_gradient.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/decompositions/test_select_pauli_rot_phase_gradient.py",
+      "deferred": "pennylane_deferred/transforms/decompositions/test_select_pauli_rot_phase_gradient.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 7
+    }
+  },
+  "tests/transforms/intermediate_reps/test_parity_matrix.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/intermediate_reps/test_parity_matrix.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 5
+    }
+  },
+  "tests/transforms/intermediate_reps/test_phase_polynomial.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/intermediate_reps/test_phase_polynomial.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 3
+    }
+  },
+  "tests/transforms/test_batch_input.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_batch_input.py"
+    },
+    "functions": {
+      "cpu": 19,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/transforms/test_batch_params.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_batch_params.py"
+    },
+    "functions": {
+      "cpu": 22,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/transforms/test_batch_partial.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_batch_partial.py"
+    },
+    "functions": {
+      "cpu": 18,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/transforms/test_broadcast_expand.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_broadcast_expand.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/transforms/test_classical_jacobian.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_classical_jacobian.py"
+    },
+    "functions": {
+      "cpu": 16,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/transforms/test_combine_global_phases.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_combine_global_phases.py",
+      "deferred": "pennylane_deferred/transforms/test_combine_global_phases.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 3
+    }
+  },
+  "tests/transforms/test_commutation_dag.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_commutation_dag.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 4
+    }
+  },
+  "tests/transforms/test_compile.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_compile.py"
+    },
+    "functions": {
+      "cpu": 15,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 4
+    }
+  },
+  "tests/transforms/test_decomp_inspector.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_decomp_inspector.py"
+    },
+    "functions": {
+      "cpu": 8,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/transforms/test_decompose_transform_graph.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_decompose_transform_graph.py",
+      "deferred": "pennylane_deferred/transforms/test_decompose_transform_graph.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 1
+    },
+    "omitted": {
+      "no execution entry": 28
+    }
+  },
+  "tests/transforms/test_defer_measurements.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_defer_measurements.py"
+    },
+    "functions": {
+      "cpu": 37,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 12
+    }
+  },
+  "tests/transforms/test_diagonalize_measurements.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_diagonalize_measurements.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 23
+    }
+  },
+  "tests/transforms/test_dynamic_one_shot.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_dynamic_one_shot.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 12
+    }
+  },
+  "tests/transforms/test_optimization/test_cancel_inverses.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_optimization/test_cancel_inverses.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 19
+    }
+  },
+  "tests/transforms/test_optimization/test_commute_controlled.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_optimization/test_commute_controlled.py"
+    },
+    "functions": {
+      "cpu": 5,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 14
+    }
+  },
+  "tests/transforms/test_optimization/test_merge_amplitude_embedding.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_optimization/test_merge_amplitude_embedding.py"
+    },
+    "functions": {
+      "cpu": 8,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/transforms/test_optimization/test_merge_rotations.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_optimization/test_merge_rotations.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 16
+    }
+  },
+  "tests/transforms/test_optimization/test_pattern_matching.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_optimization/test_pattern_matching.py"
+    },
+    "functions": {
+      "cpu": 18,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 3
+    }
+  },
+  "tests/transforms/test_optimization/test_single_qubit_fusion.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_optimization/test_single_qubit_fusion.py"
+    },
+    "functions": {
+      "cpu": 5,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 7
+    }
+  },
+  "tests/transforms/test_optimization/test_undo_swaps.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_optimization/test_undo_swaps.py"
+    },
+    "functions": {
+      "cpu": 9,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/transforms/test_qmc_transform.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_qmc_transform.py"
+    },
+    "functions": {
+      "cpu": 5,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 2
+    }
+  },
+  "tests/transforms/test_sign_expand.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_sign_expand.py"
+    },
+    "functions": {
+      "cpu": 6,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 3
+    }
+  },
+  "tests/transforms/test_split_non_commuting.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_split_non_commuting.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 20
+    }
+  },
+  "tests/transforms/test_split_to_single_terms.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/transforms/test_split_to_single_terms.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 10
+    },
+    "omitted": {
+      "no execution entry": 11
+    }
+  },
+  "tests/transforms/test_transpile.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_transpile.py"
+    },
+    "functions": {
+      "cpu": 18,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 3
+    }
+  },
+  "tests/transforms/test_unitary_to_rot.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/test_unitary_to_rot.py"
+    },
+    "functions": {
+      "cpu": 10,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 8
+    }
+  },
+  "tests/transforms/zx/test_converter.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/zx/test_converter.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 12
+    }
+  },
+  "tests/transforms/zx/test_optimize_t_count.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/zx/test_optimize_t_count.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 8
+    }
+  },
+  "tests/transforms/zx/test_push_hadamards.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/zx/test_push_hadamards.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 7
+    }
+  },
+  "tests/transforms/zx/test_reduce_non_clifford.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/zx/test_reduce_non_clifford.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 10
+    }
+  },
+  "tests/transforms/zx/test_todd.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/transforms/zx/test_todd.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 8
+    }
+  },
+  "tests/workflow/interfaces/execute/test_autograd.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/interfaces/execute/test_autograd.py",
+      "deferred": "pennylane_deferred/workflow/interfaces/execute/test_autograd.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 14
+    },
+    "omitted": {}
+  },
+  "tests/workflow/interfaces/execute/test_execute.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/interfaces/execute/test_execute.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/workflow/interfaces/execute/test_jax.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/interfaces/execute/test_jax.py",
+      "deferred": "pennylane_deferred/workflow/interfaces/execute/test_jax.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 13
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/workflow/interfaces/execute/test_jax_jit.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/interfaces/execute/test_jax_jit.py"
+    },
+    "functions": {
+      "cpu": 29,
+      "deferred": 0
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/workflow/interfaces/execute/test_torch.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/interfaces/execute/test_torch.py",
+      "deferred": "pennylane_deferred/workflow/interfaces/execute/test_torch.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 14
+    },
+    "omitted": {}
+  },
+  "tests/workflow/interfaces/legacy_devices_integration/test_execute_legacy.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/workflow/interfaces/legacy_devices_integration/test_execute_legacy.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 1
+    },
+    "omitted": {}
+  },
+  "tests/workflow/interfaces/qnode/test_autograd_qnode.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/interfaces/qnode/test_autograd_qnode.py"
+    },
+    "functions": {
+      "cpu": 54,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/workflow/interfaces/qnode/test_autograd_qnode_shot_vector.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/interfaces/qnode/test_autograd_qnode_shot_vector.py"
+    },
+    "functions": {
+      "cpu": 21,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/workflow/interfaces/qnode/test_jax_jit_qnode.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/interfaces/qnode/test_jax_jit_qnode.py",
+      "deferred": "pennylane_deferred/workflow/interfaces/qnode/test_jax_jit_qnode.py"
+    },
+    "functions": {
+      "cpu": 12,
+      "deferred": 60
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/workflow/interfaces/qnode/test_jax_qnode.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/interfaces/qnode/test_jax_qnode.py",
+      "deferred": "pennylane_deferred/workflow/interfaces/qnode/test_jax_qnode.py"
+    },
+    "functions": {
+      "cpu": 5,
+      "deferred": 48
+    },
+    "omitted": {}
+  },
+  "tests/workflow/interfaces/qnode/test_jax_qnode_shot_vector.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/interfaces/qnode/test_jax_qnode_shot_vector.py"
+    },
+    "functions": {
+      "cpu": 23,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/workflow/interfaces/qnode/test_qnode_integration_all.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/interfaces/qnode/test_qnode_integration_all.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/workflow/interfaces/qnode/test_torch_qnode.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/interfaces/qnode/test_torch_qnode.py"
+    },
+    "functions": {
+      "cpu": 56,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/workflow/interfaces/test_jacobian_products.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/interfaces/test_jacobian_products.py",
+      "deferred": "pennylane_deferred/workflow/interfaces/test_jacobian_products.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 12
+    },
+    "omitted": {
+      "no execution entry": 10
+    }
+  },
+  "tests/workflow/interfaces/test_transform_program_integration.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/interfaces/test_transform_program_integration.py"
+    },
+    "functions": {
+      "cpu": 7,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/workflow/test_construct_batch.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/test_construct_batch.py",
+      "deferred": "pennylane_deferred/workflow/test_construct_batch.py"
+    },
+    "functions": {
+      "cpu": 11,
+      "deferred": 5
+    },
+    "omitted": {}
+  },
+  "tests/workflow/test_construct_execution_config.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/test_construct_execution_config.py",
+      "deferred": "pennylane_deferred/workflow/test_construct_execution_config.py"
+    },
+    "functions": {
+      "cpu": 3,
+      "deferred": 1
+    },
+    "omitted": {}
+  },
+  "tests/workflow/test_construct_tape.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/test_construct_tape.py"
+    },
+    "functions": {
+      "cpu": 4,
+      "deferred": 0
+    },
+    "omitted": {}
+  },
+  "tests/workflow/test_get_best_diff_method.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/test_get_best_diff_method.py",
+      "deferred": "pennylane_deferred/workflow/test_get_best_diff_method.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 2
+    },
+    "omitted": {
+      "no portable device identified": 1
+    }
+  },
+  "tests/workflow/test_get_compile_pipeline.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/test_get_compile_pipeline.py",
+      "deferred": "pennylane_deferred/workflow/test_get_compile_pipeline.py"
+    },
+    "functions": {
+      "cpu": 2,
+      "deferred": 36
+    },
+    "omitted": {
+      "no execution entry": 9
+    }
+  },
+  "tests/workflow/test_marker.py": {
+    "paths": {
+      "deferred": "pennylane_deferred/workflow/test_marker.py"
+    },
+    "functions": {
+      "cpu": 0,
+      "deferred": 7
+    },
+    "omitted": {
+      "no execution entry": 1
+    }
+  },
+  "tests/workflow/test_qnode.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/test_qnode.py",
+      "deferred": "pennylane_deferred/workflow/test_qnode.py"
+    },
+    "functions": {
+      "cpu": 96,
+      "deferred": 6
+    },
+    "omitted": {
+      "no portable device identified": 2,
+      "no execution entry": 3
+    }
+  },
+  "tests/workflow/test_qnode_legacy.py": {
+    "paths": {
+      "cpu": "pennylane_cpu/workflow/test_qnode_legacy.py",
+      "deferred": "pennylane_deferred/workflow/test_qnode_legacy.py"
+    },
+    "functions": {
+      "cpu": 1,
+      "deferred": 39
+    },
+    "omitted": {
+      "no portable device identified": 1,
+      "no execution entry": 6
+    }
+  }
+}

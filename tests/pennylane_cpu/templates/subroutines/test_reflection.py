@@ -1,0 +1,237 @@
+# Copyright 2018-2024 Xanadu Quantum Technologies Inc.
+
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+
+#     http://www.apache.org/licenses/LICENSE-2.0
+
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""
+Tests for the Reflection Operator template
+"""
+
+
+import numpy as np
+import pytest
+
+
+import pennylane as qp
+
+
+@qp.prod
+def hadamards(wires):
+    for wire in wires:
+        qp.Hadamard(wires=wire)
+
+
+class TestIntegration:
+    """Tests that the Reflection is executable and differentiable in a QNode context"""
+
+
+    @staticmethod
+    def circuit(alpha):
+        """Test circuit"""
+        qp.RY(1.2, wires=0)
+        qp.RY(-1.4, wires=1)
+        qp.RX(-2, wires=0)
+        qp.CRX(1, wires=[0, 1])
+        qp.Reflection(hadamards(range(3)), alpha)
+        return qp.probs(wires=range(3))
+
+
+    x = np.array(0.25)
+
+
+    exp_result = np.array(
+        [
+            2.48209280e-01,
+            2.79302360e-05,
+            1.76417324e-01,
+            2.79302360e-05,
+            3.18107276e-01,
+            2.79302360e-05,
+            2.57154398e-01,
+            2.79302360e-05,
+        ]
+    )
+    exp_jac = np.array(
+        [
+            -0.00322306,
+            0.00022228,
+            0.00312425,
+            0.00022228,
+            0.01377867,
+            0.00022228,
+            -0.01456896,
+            0.00022228,
+        ]
+    )
+
+
+    def test_qnode_numpy(self):
+        """Test that the QNode executes with Numpy."""
+        dev = qp.device("flagquantum.qubit")
+        qnode = qp.QNode(self.circuit, dev, interface=None)
+
+        res = qnode(self.x)
+        assert res.shape == (8,)
+        assert np.allclose(res, self.exp_result, atol=0.002)
+
+
+    @pytest.mark.autograd
+    @pytest.mark.parametrize("shots", [None, 200000])
+    def test_qnode_autograd(self, shots, seed):
+        """Test that the QNode executes with Autograd."""
+
+        dev = qp.device("flagquantum.qubit", wires=3, seed=seed)
+        diff_method = "backprop" if shots is None else "parameter-shift"
+        qnode = qp.set_shots(
+            qp.QNode(self.circuit, dev, interface="autograd", diff_method=diff_method), shots=shots
+        )
+
+        x = qp.numpy.array(self.x, requires_grad=True)
+        res = qnode(x)
+        assert qp.math.shape(res) == (8,)
+
+        assert np.allclose(res, self.exp_result, atol=0.005)
+
+        res = qp.jacobian(qnode)(x)
+        assert np.shape(res) == (8,)
+
+        assert np.allclose(res, self.exp_jac, atol=0.005)
+
+
+    @pytest.mark.jax
+    @pytest.mark.parametrize("use_jit", [False, True])
+    @pytest.mark.parametrize(
+        "shots",
+        [
+            None,
+            pytest.param(
+                50000,
+                marks=pytest.mark.xfail(
+                    reason="Flaky test under investigation (tracked in sc-101771)", strict=False
+                ),
+            ),
+        ],
+    )
+    def test_qnode_jax(self, shots, use_jit, seed):
+        """Test that the QNode executes and is differentiable with JAX. The shots
+        argument controls whether autodiff or parameter-shift gradients are used."""
+        import jax
+
+        jax.config.update("jax_enable_x64", True)
+
+        dev = qp.device("flagquantum.qubit", seed=seed)
+
+        diff_method = "backprop" if shots is None else "parameter-shift"
+        qnode = qp.set_shots(
+            qp.QNode(self.circuit, dev, interface="jax", diff_method=diff_method), shots=shots
+        )
+        if use_jit:
+            qnode = jax.jit(qnode)
+
+        x = jax.numpy.array(self.x)
+        res = qnode(x)
+        assert qp.math.shape(res) == (8,)
+
+        assert np.allclose(res, self.exp_result, atol=0.005)
+
+        jac_fn = jax.jacobian(qnode)
+        if use_jit:
+            jac_fn = jax.jit(jac_fn)
+
+        jac = jac_fn(x)
+        assert jac.shape == (8,)
+
+        assert np.allclose(jac, self.exp_jac, atol=0.005)
+
+
+    @pytest.mark.torch
+    @pytest.mark.parametrize("shots", [None, 50000])
+    def test_qnode_torch(self, shots, seed):
+        """Test that the QNode executes and is differentiable with Torch. The shots
+        argument controls whether autodiff or parameter-shift gradients are used."""
+
+        import torch
+
+        dev = qp.device("flagquantum.qubit", seed=seed)
+
+        diff_method = "backprop" if shots is None else "parameter-shift"
+        qnode = qp.set_shots(
+            qp.QNode(self.circuit, dev, interface="torch", diff_method=diff_method), shots=shots
+        )
+
+        x = torch.tensor(self.x, requires_grad=True)
+        res = qnode(x)
+        assert qp.math.shape(res) == (8,)
+
+        assert qp.math.allclose(res, self.exp_result, atol=0.005)
+
+        jac = torch.autograd.functional.jacobian(qnode, x)
+        assert qp.math.shape(jac) == (8,)
+
+        assert qp.math.allclose(jac, self.exp_jac, atol=0.005)
+
+
+def test_correct_queueing():
+    """Test that the Reflection operator is correctly queued in the circuit"""
+    dev = qp.device("flagquantum.qubit", wires=2)
+
+    @qp.qnode(dev)
+    def circuit1():
+        qp.Hadamard(wires=0)
+        qp.RY(2, wires=0)
+        qp.CRY(1, wires=[0, 1])
+        qp.Reflection(U=qp.Hadamard(wires=0), alpha=2.0)
+        return qp.state()
+
+    @qp.prod
+    def generator(wires):
+        qp.Hadamard(wires=wires)
+
+    @qp.qnode(dev)
+    def circuit2():
+        generator(wires=0)
+        qp.RY(2, wires=0)
+        qp.CRY(1, wires=[0, 1])
+        qp.Reflection(U=generator(wires=0), alpha=2.0)
+        return qp.state()
+
+    U = generator(0)
+
+    @qp.qnode(dev)
+    def circuit3():
+        generator(wires=0)
+        qp.RY(2, wires=0)
+        qp.CRY(1, wires=[0, 1])
+        qp.Reflection(U=U, alpha=2.0)
+        return qp.state()
+
+    assert np.allclose(circuit1(), circuit2())
+    assert np.allclose(circuit1(), circuit3())
+
+
+@pytest.mark.parametrize(
+    "state", [[1 / np.sqrt(3), np.sqrt(2 / 3)], [1 / np.sqrt(4), np.sqrt(3 / 4)]]
+)
+def test_correct_reflection(state):
+    """Test that the Reflection operator is correctly applied to the state."""
+
+    dev = qp.device("flagquantum.qubit")
+
+    @qp.qnode(dev)
+    def circuit():
+        qp.StatePrep(state, wires=0)
+        qp.Reflection(U=qp.Hadamard(wires=0))
+        return qp.state()
+
+    output = circuit()
+    expected = np.array(output[::-1])
+
+    assert np.allclose(state, expected)

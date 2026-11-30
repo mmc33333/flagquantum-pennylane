@@ -1,0 +1,20 @@
+[project.entry-points."pennylane.plugins"]
+"flagquantum.qubit" = "pennylane_flagquantum.dispatch:create_device"
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pennylane-flagquantum"
+version = "0.1.0"
+dependencies = ["pennylane", "flagquantum"]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-mock", "flaky"]
+upstream-tests = ["pytest", "pytest-mock", "pytest-rng", "pytest-timeout", "flaky"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["pennylane_deferred", "support", ".*", "build", "dist", "venv", "node_modules"]
+markers = ["skip_unsupported: upstream tests for operations that a device may not support"]

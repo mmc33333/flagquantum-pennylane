@@ -1,0 +1,70 @@
+# Copyright 2025 Xanadu Quantum Technologies Inc.
+
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+
+#     http://www.apache.org/licenses/LICENSE-2.0
+
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""
+Tests for the for_loop
+"""
+
+
+import pennylane as qp
+
+
+def test_for_loop_python_fallback():
+    """Test that qp.for_loop fallsback to Python
+    interpretation if Catalyst is not available"""
+    dev = qp.device("flagquantum.qubit", wires=3)
+
+    @qp.qnode(dev)
+    def circuit(x, n):
+
+        # for loop with dynamic bounds
+        @qp.for_loop(0, n, 1)
+        def loop_fn(i):
+            qp.Hadamard(wires=i)
+
+        # nested for loops.
+        # outer for loop updates x
+        @qp.for_loop(0, n, 1)
+        def loop_fn_returns(i, x):
+            qp.RX(x, wires=i)
+
+            # inner for loop
+            @qp.for_loop(i + 1, n, 1)
+            def inner(j):
+                qp.CRY(x**2, [i, j])
+
+            inner()
+
+            return x + 0.1
+
+        loop_fn()
+        loop_fn_returns(x)
+
+        return qp.expval(qp.PauliZ(0))
+
+    x = 0.5
+
+    res = qp.workflow.construct_tape(circuit)(x, 3).operations
+    expected = [
+        qp.Hadamard(wires=[0]),
+        qp.Hadamard(wires=[1]),
+        qp.Hadamard(wires=[2]),
+        qp.RX(0.5, wires=[0]),
+        qp.CRY(0.25, wires=[0, 1]),
+        qp.CRY(0.25, wires=[0, 2]),
+        qp.RX(0.6, wires=[1]),
+        qp.CRY(0.36, wires=[1, 2]),
+        qp.RX(0.7, wires=[2]),
+    ]
+
+    _ = [qp.assert_equal(i, j) for i, j in zip(res, expected)]

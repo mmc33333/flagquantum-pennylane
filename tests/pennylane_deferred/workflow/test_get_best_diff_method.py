@@ -1,0 +1,74 @@
+# Copyright 2018-2024 Xanadu Quantum Technologies Inc.
+
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+
+#     http://www.apache.org/licenses/LICENSE-2.0
+
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""Unit tests for the `get_best_diff_method` function"""
+
+
+import pennylane as qp
+from pennylane.workflow import get_best_diff_method
+
+
+def dummyfunc():
+    """dummy func."""
+    return None
+
+
+class CustomDevice(qp.devices.Device):
+    """A null device that just returns 0."""
+
+    def __repr__(self):
+        return "CustomDevice"
+
+    def execute(self, circuits, execution_config=None):  # pylint: disable=unused-argument
+        return (0,)
+
+
+class TestValidation:
+    """Tests for QNode creation and validation"""
+
+
+    def test_best_method_is_param_shift(self):
+        """Test that the method for determining the best diff method
+        for a given device and interface returns the parameter shift rule if
+        'device' and 'backprop' don't work"""
+
+        # null device has no info - fall back on parameter-shift
+        dev = CustomDevice()
+        qn = qp.QNode(dummyfunc, dev)
+
+        res = get_best_diff_method(qn)()
+        assert res == "parameter-shift"
+
+        # no interface - fall back on parameter-shift
+        dev2 = qp.device("flagquantum.qubit", wires=1)
+        qn = qp.QNode(dummyfunc, dev2)
+        res2 = get_best_diff_method(qp.set_shots(qn, shots=50))()
+        assert res2 == "parameter-shift"
+
+
+    def test_best_method_with_transforms(self):
+        """Test that transforms and execution parameters affect the supported differentiation method."""
+
+        @qp.qnode(qp.device("lightning.qubit", wires=2))
+        def circuit(x):
+            qp.RX(x, 0)
+            return qp.expval(qp.Z(0))
+
+        x = qp.numpy.array(0.5)
+
+        original_method = get_best_diff_method(circuit)(x)
+        metric_tensor_method = get_best_diff_method(qp.metric_tensor(circuit))(x)
+
+        assert original_method == "adjoint"
+
+        assert metric_tensor_method == "parameter-shift"

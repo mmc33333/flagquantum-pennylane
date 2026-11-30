@@ -1,0 +1,239 @@
+# Copyright 2018-2021 Xanadu Quantum Technologies Inc.
+
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+
+#     http://www.apache.org/licenses/LICENSE-2.0
+
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""
+Unit tests for the ControlledSequence subroutine.
+"""
+
+
+import numpy as np
+import pytest
+
+
+import pennylane as qp
+from pennylane import numpy as pnp
+
+
+class TestIntegration:
+    """Tests that the ControlledSequence is executable and differentiable in a QNode context"""
+
+
+    @staticmethod
+    def circuit(x):
+        """Test circuit"""
+        qp.PauliX(2)
+        qp.ControlledSequence(qp.RX(x, wires=3), control=[0, 1, 2])
+        return qp.probs(wires=range(4))
+
+
+    x = np.array(0.25)
+
+
+    exp_result = np.array([0, 0, 0.9835, 0.0165, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+    exp_jac = np.array([0, 0, -0.12342829, 0.12342829, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+
+    def test_qnode_numpy(self):
+        """Test that the QNode executes with Numpy."""
+        dev = qp.device("flagquantum.qubit")
+        qnode = qp.QNode(self.circuit, dev, interface=None)
+
+        res = qnode(self.x)
+        assert res.shape == (16,)
+        assert np.allclose(res, self.exp_result, atol=0.002)
+
+
+    @pytest.mark.autograd
+    @pytest.mark.parametrize("shots", [None, 50000])
+    def test_qnode_autograd(self, shots, seed):
+        """Test that the QNode executes with Autograd."""
+
+        dev = qp.device("flagquantum.qubit", wires=4, seed=seed)
+        diff_method = "backprop" if shots is None else "parameter-shift"
+        qnode = qp.set_shots(
+            qp.QNode(self.circuit, dev, interface="autograd", diff_method=diff_method), shots=shots
+        )
+        x = qp.numpy.array(self.x, requires_grad=True)
+
+        res = qnode(x)
+        assert qp.math.shape(res) == (16,)
+        assert np.allclose(res, self.exp_result, atol=0.002)
+
+        res = qp.jacobian(qnode)(x)
+        assert np.shape(res) == (16,)
+        assert np.allclose(res, self.exp_jac, atol=0.005)
+
+
+    @pytest.mark.jax
+    @pytest.mark.parametrize("use_jit", [False, True])
+    @pytest.mark.parametrize("shots", [None, 50000])
+    def test_qnode_jax(self, shots, use_jit, seed):
+        """Test that the QNode executes and is differentiable with JAX. The shots
+        argument controls whether autodiff or parameter-shift gradients are used."""
+
+        import jax
+
+        jax.config.update("jax_enable_x64", True)
+
+        dev = qp.device("flagquantum.qubit", seed=seed)
+
+        diff_method = "backprop" if shots is None else "parameter-shift"
+        qnode = qp.set_shots(
+            qp.QNode(self.circuit, dev, interface="jax", diff_method=diff_method), shots=shots
+        )
+        if use_jit:
+            qnode = jax.jit(qnode)
+
+        x = jax.numpy.array(self.x)
+        res = qnode(x)
+        assert qp.math.shape(res) == (16,)
+        assert np.allclose(res, self.exp_result, atol=0.005)
+
+        jac_fn = jax.jacobian(qnode)
+        if use_jit:
+            jac_fn = jax.jit(jac_fn)
+
+        jac = jac_fn(x)
+        assert jac.shape == (16,)
+        assert np.allclose(jac, self.exp_jac, atol=0.006)
+
+
+    @pytest.mark.torch
+    @pytest.mark.parametrize("shots", [None, 50000])
+    def test_qnode_torch(self, shots, seed):
+        """Test that the QNode executes and is differentiable with Torch. The shots
+        argument controls whether autodiff or parameter-shift gradients are used."""
+
+        import torch
+
+        dev = qp.device("flagquantum.qubit", seed=seed)
+
+        diff_method = "backprop" if shots is None else "parameter-shift"
+        qnode = qp.set_shots(
+            qp.QNode(self.circuit, dev, interface="torch", diff_method=diff_method), shots=shots
+        )
+
+        x = torch.tensor(self.x, requires_grad=True)
+        res = qnode(x)
+        assert qp.math.shape(res) == (16,)
+        assert qp.math.allclose(res, self.exp_result, atol=0.002)
+
+        jac = torch.autograd.functional.jacobian(qnode, x)
+        assert qp.math.shape(jac) == (16,)
+        assert qp.math.allclose(jac, self.exp_jac, atol=0.005)
+
+
+    def test_prod_rx_rx_compiled_circuit(self):
+        """Test that a circuit can execute successfully using qp.compile and
+        a CompositeOp as a base"""
+
+        @qp.prod
+        def U(thetas):
+            qp.RX(thetas[0], wires=0)
+            qp.RX(thetas[1], wires=1)
+
+        dev = qp.device("flagquantum.qubit", wires=4)
+
+        @qp.compile
+        @qp.qnode(dev)
+        def circuit(thetas):
+            qp.ControlledSequence(U(thetas), control=[2, 3])
+            return qp.state()
+
+        _ = circuit([1.0, 1.0])
+
+
+    def test_approx_time_base(self):
+        """Test that using ControlledSequence with ApproxTimeEvolution as a base in a
+        circuit can be decomposed to execute successfully"""
+        H = qp.Hamiltonian([1.0, 2.0], [qp.PauliZ(0), qp.PauliZ(1)])
+        dev = qp.device("flagquantum.qubit", wires=4)
+
+        @qp.qnode(dev)
+        def circuit():
+            qp.ControlledSequence(qp.ApproxTimeEvolution(H, 1, 1), control=[2, 3])
+            return qp.state()
+
+        _ = circuit()
+
+
+    def test_gradient_with_composite_op_base(self):
+        """Test executing and getting the gradient of a circuit with a
+        ControlledSequence based on a CompositeOp"""
+
+        @qp.prod
+        def U(thetas):
+            qp.RX(thetas[0], wires=0)
+            qp.RX(thetas[1], wires=1)
+
+        dev = qp.device("flagquantum.qubit", wires=4)
+
+        @qp.qnode(dev)
+        def circuit(thetas):
+            qp.ControlledSequence(U(thetas), control=[2, 3])
+            return qp.expval(qp.PauliZ(0))
+
+        thetas = pnp.array([1.0, 1.0], requires_grad=True)
+        _ = circuit(thetas)
+        _ = qp.grad(circuit)(thetas)
+
+
+class TestQPEResults:
+    """Tests phase estimation using the template"""
+
+
+    @pytest.mark.parametrize("phase", [7, np.pi, np.pi / 3, 2.3])
+    def test_phase_estimated_single_ops(self, phase):
+        """Tests that the QPE defined using ControlledSequence works correctly for a single operator"""
+
+        unitary = qp.RX(phase, wires=[0])
+        estimation_wires = range(1, 6)
+        dev = qp.device("flagquantum.qubit", wires=range(6))
+
+        @qp.qnode(dev)
+        def circuit():
+            for i in estimation_wires:
+                qp.Hadamard(wires=i)
+
+            qp.ControlledSequence(unitary, control=estimation_wires)
+
+            qp.adjoint(qp.QFT)(wires=estimation_wires)
+
+            return qp.state()
+
+        qpe = qp.QuantumPhaseEstimation(unitary, estimation_wires=estimation_wires)
+
+        assert np.allclose(qp.matrix(circuit)(), qp.matrix(qpe))
+
+
+    @pytest.mark.parametrize("phase", [7, np.pi, np.pi / 3, 2.3])
+    def test_phase_estimated_composite_ops(self, phase):
+        """Tests that the QPE defined using ControlledSequence works correctly for compound operators"""
+        unitary = qp.RX(phase, wires=[0]) @ qp.CNOT(wires=[0, 1])
+        estimation_wires = range(2, 6)
+        dev = qp.device("flagquantum.qubit", wires=range(6))
+
+        @qp.qnode(dev)
+        def circuit():
+            for i in estimation_wires:
+                qp.Hadamard(wires=i)
+
+            qp.ControlledSequence(unitary, control=estimation_wires)
+
+            qp.adjoint(qp.QFT)(wires=estimation_wires)
+
+            return qp.state()
+
+        qpe = qp.QuantumPhaseEstimation(unitary, estimation_wires=estimation_wires)
+
+        assert np.allclose(qp.matrix(circuit)(), qp.matrix(qpe))

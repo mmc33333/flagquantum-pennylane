@@ -1,0 +1,206 @@
+# Copyright 2018-2021 Xanadu Quantum Technologies Inc.
+
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+
+#     http://www.apache.org/licenses/LICENSE-2.0
+
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""
+Unit tests for PyTorch GPU support.
+"""
+
+
+import pytest
+
+
+import pennylane as qp
+
+
+torch = pytest.importorskip("torch")
+torch_cuda = pytest.importorskip("torch.cuda")
+
+
+@pytest.mark.skipif(not torch_cuda.is_available(), reason="no cuda support")
+class TestTorchGPUDevice:
+    """Test GPU with cuda for Torch device."""
+
+
+    def test_device_to_cuda(self):
+        """Checks device executes with cuda is input data is cuda"""
+
+        dev = qp.device("flagquantum.qubit", wires=1, compute_device="cuda")
+
+        x = torch.tensor(0.1, requires_grad=True, device=torch.device("cuda"))
+
+        with qp.queuing.AnnotatedQueue() as q:
+            qp.RX(x, wires=0)
+            qp.expval(qp.PauliX(0))
+
+        tape = qp.tape.QuantumScript.from_queue(q)
+        res = dev.execute(tape)
+
+        assert res.is_cuda
+
+        res.backward()
+        assert x.grad.is_cuda
+
+
+    def test_mixed_devices(self):
+        """Asserts works with both cuda and cpu input data"""
+
+        dev = qp.device("flagquantum.qubit", wires=1, compute_device="cuda")
+
+        x = torch.tensor(0.1, requires_grad=True, device=torch.device("cuda"))
+        y = torch.tensor(0.2, requires_grad=True, device=torch.device("cpu"))
+
+        with qp.queuing.AnnotatedQueue() as q:
+            qp.RX(x, wires=0)
+            qp.RY(y, wires=0)
+            qp.expval(qp.PauliX(0))
+
+        tape = qp.tape.QuantumScript.from_queue(q)
+        res = dev.execute(tape)
+
+        assert res.is_cuda
+
+        res.backward()
+        assert x.grad.is_cuda
+        # check that computing the gradient with respect to y works
+        _ = y.grad
+
+
+    def test_matrix_input(self):
+        """Test goes to GPU for matrix valued inputs."""
+
+        dev = qp.device("flagquantum.qubit", wires=1, compute_device="cuda")
+
+        U = torch.eye(2, requires_grad=False, device=torch.device("cuda"))
+
+        with qp.queuing.AnnotatedQueue() as q:
+            qp.QubitUnitary(U, wires=0)
+            qp.expval(qp.PauliZ(0))
+
+        tape = qp.tape.QuantumScript.from_queue(q)
+        res = dev.execute(tape)
+        assert res.is_cuda
+
+
+    def test_resets(self):
+        """Asserts reverts to cpu after execution on gpu"""
+
+        dev = qp.device("flagquantum.qubit", wires=1, compute_device="cuda")
+
+        x = torch.tensor(0.1, requires_grad=True, device=torch.device("cuda"))
+        y = torch.tensor(0.2, requires_grad=True, device=torch.device("cpu"))
+
+        with qp.queuing.AnnotatedQueue() as q1:
+            qp.RX(x, wires=0)
+            qp.expval(qp.PauliZ(0))
+
+        tape1 = qp.tape.QuantumScript.from_queue(q1)
+        res1 = dev.execute(tape1)
+        assert res1.is_cuda
+
+        with qp.queuing.AnnotatedQueue() as q2:
+            qp.RY(y, wires=0)
+            qp.expval(qp.PauliZ(0))
+
+        tape2 = qp.tape.QuantumScript.from_queue(q2)
+        res2 = dev.execute(tape2)
+        assert not res2.is_cuda
+
+
+    def test_integration(self):
+        """Test cuda supported when device created in qnode creation."""
+
+        dev = qp.device("flagquantum.qubit", wires=1, compute_device="cuda")
+
+        x = torch.tensor(0.1, requires_grad=True, device=torch.device("cuda"))
+        y = torch.tensor(0.2, requires_grad=True)
+
+        @qp.qnode(dev, interface="torch", diff_method="backprop")
+        def circ(x, y):
+            qp.RX(x, wires=0)
+            qp.RY(y, wires=0)
+            return qp.expval(qp.PauliZ(0))
+
+        res = circ(x, y)
+        assert res.is_cuda
+
+        res.backward()
+        assert x.grad.is_cuda
+
+
+    @pytest.mark.parametrize("par_device", ["cuda", "cpu"])
+    def test_matrix_conversion(self, par_device):
+        """Test that the matrix conversion functionality of the QNode works with
+        data on the host or the device.
+        """
+        dev = qp.device("flagquantum.qubit", compute_device="cuda")
+        p = torch.tensor(0.543, dtype=torch.float64, device=par_device)
+        U_in = qp.matrix(qp.RZ(0.9, 0))
+
+        @qp.qnode(dev)
+        def circuit(x):
+            qp.QubitUnitary(U_in, wires=0)
+            qp.Hadamard(0)
+            qp.RX(x, wires=0)
+            return qp.expval(qp.PauliY(0))
+
+        U = qp.matrix(circuit, wire_order=[0])(p)
+        assert U.device.type == par_device
+
+
+    def test_amplitude_embedding(self):
+        """Test that the padding capability of amplitude embedding works with
+        GPUs."""
+        n_wires = 2
+        dev = qp.device("flagquantum.qubit", wires=n_wires, compute_device="cuda")
+
+        @qp.qnode(dev, interface="torch")
+        def circuit_cuda(inputs):
+            qp.AmplitudeEmbedding(inputs, wires=range(n_wires), pad_with=0, normalize=True)
+            return qp.expval(qp.PauliZ(0))
+
+        inputs = torch.rand(n_wires)  # embedding shorter than 2 ** n_wires
+        res1 = circuit_cuda(inputs)
+        assert not res1.is_cuda
+
+        inputs = inputs.to(torch.device("cuda"))  # move to GPU
+        res2 = circuit_cuda(inputs)
+
+        assert res2.is_cuda
+
+
+@pytest.mark.skipif(
+    not torch_cuda.is_available() or torch.cuda.device_count() < 2,
+    reason="a multi-gpu device is required",
+)
+class TestTorchMultiGPUDevice:
+    """Test Multi-GPU with cuda for Torch device."""
+
+
+    def test_multi_gpu_outval(self):
+        """Test that the output value of a multi-GPU QNode is on the correct device."""
+
+        dev = qp.device("flagquantum.qubit", wires=2, compute_device="cuda")
+
+        @qp.qnode(dev, interface="torch")
+        def circuit(params):
+            qp.RX(params[0], wires=0)
+            qp.RX(params[1], wires=1)
+            return qp.state()
+
+        params0 = torch.randn(2, dtype=torch.float64, device="cuda:0")
+        res0 = circuit(params0)
+        assert res0.device == torch.device("cuda:0")
+
+        param1 = torch.randn(2, dtype=torch.float64, device="cuda:1")
+        res1 = circuit(param1)
+        assert res1.device == torch.device("cuda:1")

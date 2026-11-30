@@ -1,0 +1,346 @@
+# Copyright 2018-2020 Xanadu Quantum Technologies Inc.
+
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+
+#     http://www.apache.org/licenses/LICENSE-2.0
+
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""Unit tests for the vn_entropy module"""
+
+from pennylane_cpu.backend import cpu_device
+
+
+import numpy as np
+import pytest
+
+
+import pennylane as qp
+from pennylane.exceptions import DeviceError
+from pennylane.measurements.vn_entropy import VnEntropyMP
+
+
+def expected_entropy_ising_xx(param):
+    """
+    Return the analytical entropy for the IsingXX.
+    """
+    eig_1 = (1 + np.sqrt(1 - 4 * np.cos(param / 2) ** 2 * np.sin(param / 2) ** 2)) / 2
+    eig_2 = (1 - np.sqrt(1 - 4 * np.cos(param / 2) ** 2 * np.sin(param / 2) ** 2)) / 2
+    eigs = [eig_1, eig_2]
+    eigs = [eig for eig in eigs if eig > 0]
+
+    expected_entropy = eigs * np.log(eigs)
+
+    expected_entropy = -np.sum(expected_entropy)
+    return expected_entropy
+
+
+def expected_entropy_grad_ising_xx(param):
+    """
+    Return the analytical gradient entropy for the IsingXX.
+    """
+    eig_1 = (1 + np.sqrt(1 - 4 * np.cos(param / 2) ** 2 * np.sin(param / 2) ** 2)) / 2
+    eig_2 = (1 - np.sqrt(1 - 4 * np.cos(param / 2) ** 2 * np.sin(param / 2) ** 2)) / 2
+    eigs = [eig_1, eig_2]
+    eigs = np.maximum(eigs, 1e-08)
+
+    return -(
+        (np.log(eigs[0]) + 1)
+        * (np.sin(param / 2) ** 3 * np.cos(param / 2) - np.sin(param / 2) * np.cos(param / 2) ** 3)
+        / np.sqrt(1 - 4 * np.cos(param / 2) ** 2 * np.sin(param / 2) ** 2)
+    ) - (
+        (np.log(eigs[1]) + 1)
+        * (
+            np.sin(param / 2)
+            * np.cos(param / 2)
+            * (np.cos(param / 2) ** 2 - np.sin(param / 2) ** 2)
+        )
+        / np.sqrt(1 - 4 * np.cos(param / 2) ** 2 * np.sin(param / 2) ** 2)
+    )
+
+
+class TestInitialization:
+    """Unit tests for the ``qp.vn_entropy`` function."""
+
+
+    @pytest.mark.all_interfaces
+    @pytest.mark.parametrize(
+        "state_vector,expected",
+        [([1.0, 0.0, 0.0, 1.0] / qp.math.sqrt(2), qp.math.log(2)), ([1.0, 0.0, 0.0, 0.0], 0)],
+    )
+    @pytest.mark.parametrize("interface", ["autograd", "jax", "torch"])
+    def test_vn_entropy(self, interface, state_vector, expected):
+        """Tests the output of qp.vn_entropy"""
+        dev = qp.device("flagquantum.qubit", wires=2)
+
+        @qp.qnode(dev, interface=interface)
+        def circuit():
+            qp.StatePrep(state_vector, wires=[0, 1])
+            return qp.vn_entropy(wires=0)
+
+        assert qp.math.allclose(circuit(), expected)
+
+
+    def test_queue(self):
+        """Test that the right measurement class is queued."""
+        dev = qp.device("flagquantum.qubit", wires=2)
+
+        @qp.qnode(dev)
+        def circuit():
+            return qp.vn_entropy(wires=0, log_base=2)
+
+        tape = qp.workflow.construct_tape(circuit)()
+
+        assert isinstance(tape[0], VnEntropyMP)
+
+
+class TestIntegration:
+    """Integration tests for the vn_entropy measurement function."""
+
+
+    parameters = np.linspace(0, 2 * np.pi, 10)
+
+
+    devices = ["default.qubit", "default.mixed", "lightning.qubit"]
+
+
+    single_wires_list = [
+        [0],
+        [1],
+    ]
+
+
+    base = [2, np.exp(1), 10]
+
+
+    diff_methods = ["backprop", "finite-diff"]
+
+
+    @pytest.mark.parametrize("shots", [1000, [1, 10, 10, 1000]])
+    def test_finite_shots_error(self, shots):
+        """Test an error is raised when using shot vectors with vn_entropy."""
+        dev = qp.device("flagquantum.qubit", wires=2)
+
+        @qp.set_shots(shots)
+        @qp.qnode(device=dev)
+        def circuit(x):
+            qp.Hadamard(wires=[0])
+            qp.CRX(x, wires=[0, 1])
+            return qp.vn_entropy(wires=[0])
+
+        with pytest.raises(DeviceError, match="not accepted with finite shots"):
+            circuit(0.5)
+
+
+    @pytest.mark.parametrize("wires", single_wires_list)
+    @pytest.mark.parametrize("param", parameters)
+    @pytest.mark.parametrize("device", devices)
+    @pytest.mark.parametrize("base", base)
+    def test_IsingXX_qnode_entropy(self, param, wires, device, base):
+        """Test entropy for a QNode numpy."""
+
+        dev = cpu_device(device, wires=2)
+
+        @qp.qnode(dev)
+        def circuit_entropy(x):
+            qp.IsingXX(x, wires=[0, 1])
+            return qp.vn_entropy(wires=wires, log_base=base)
+
+        entropy = circuit_entropy(param)
+
+        expected_entropy = expected_entropy_ising_xx(param) / np.log(base)
+        assert qp.math.allclose(entropy, expected_entropy)
+
+
+    @pytest.mark.autograd
+    @pytest.mark.parametrize("wires", single_wires_list)
+    @pytest.mark.parametrize("param", parameters)
+    @pytest.mark.parametrize("base", base)
+    @pytest.mark.parametrize("diff_method", diff_methods)
+    def test_IsingXX_qnode_entropy_grad(self, param, wires, base, diff_method):
+        """Test entropy for a QNode gradient with autograd."""
+
+        dev = qp.device("flagquantum.qubit", wires=2)
+
+        @qp.qnode(dev, diff_method=diff_method)
+        def circuit_entropy(x):
+            qp.IsingXX(x, wires=[0, 1])
+            return qp.vn_entropy(wires=wires, log_base=base)
+
+        grad_entropy = qp.grad(circuit_entropy)(param)
+
+        # higher tolerance for finite-diff method
+        tol = 1e-8 if diff_method == "backprop" else 1e-5
+
+        grad_expected_entropy = expected_entropy_grad_ising_xx(param) / np.log(base)
+        assert qp.math.allclose(grad_entropy, grad_expected_entropy, atol=tol)
+
+
+    @pytest.mark.torch
+    @pytest.mark.parametrize("wires", single_wires_list)
+    @pytest.mark.parametrize("param", parameters)
+    @pytest.mark.parametrize("device", devices)
+    @pytest.mark.parametrize("base", base)
+    @pytest.mark.parametrize("interface", ["torch"])
+    def test_IsingXX_qnode_torch_entropy(self, param, wires, device, base, interface):
+        """Test entropy for a QNode with torch interface."""
+        import torch
+
+        dev = cpu_device(device, wires=2)
+
+        @qp.qnode(dev, interface=interface)
+        def circuit_entropy(x):
+            qp.IsingXX(x, wires=[0, 1])
+            return qp.vn_entropy(wires=wires, log_base=base)
+
+        entropy = circuit_entropy(torch.tensor(param))
+
+        expected_entropy = expected_entropy_ising_xx(param) / np.log(base)
+
+        assert qp.math.allclose(entropy, expected_entropy)
+
+
+    @pytest.mark.torch
+    @pytest.mark.parametrize("wires", single_wires_list)
+    @pytest.mark.parametrize("param", parameters)
+    @pytest.mark.parametrize("base", base)
+    @pytest.mark.parametrize("diff_method", diff_methods)
+    def test_IsingXX_qnode_entropy_grad_torch(self, param, wires, base, diff_method):
+        """Test entropy for a QNode gradient with torch."""
+        import torch
+
+        dev = qp.device("flagquantum.qubit", wires=2)
+
+        @qp.qnode(dev, interface="torch", diff_method=diff_method)
+        def circuit_entropy(x):
+            qp.IsingXX(x, wires=[0, 1])
+            return qp.vn_entropy(wires=wires, log_base=base)
+
+        grad_expected_entropy = expected_entropy_grad_ising_xx(param) / np.log(base)
+
+        param = torch.tensor(param, dtype=torch.float64, requires_grad=True)
+        entropy = circuit_entropy(param)
+        entropy.backward()
+        grad_entropy = param.grad
+
+        # higher tolerance for finite-diff method
+        tol = 1e-8 if diff_method == "backprop" else 1e-5
+
+        assert qp.math.allclose(grad_entropy, grad_expected_entropy, atol=tol)
+
+
+    @pytest.mark.jax
+    @pytest.mark.parametrize("wires", single_wires_list)
+    @pytest.mark.parametrize("param", parameters)
+    @pytest.mark.parametrize("device", devices)
+    @pytest.mark.parametrize("base", base)
+    @pytest.mark.parametrize("interface", ["jax"])
+    def test_IsingXX_qnode_jax_entropy(self, param, wires, device, base, interface):
+        """Test entropy for a QNode with jax interface."""
+        import jax.numpy as jnp
+
+        dev = cpu_device(device, wires=2)
+
+        @qp.qnode(dev, interface=interface)
+        def circuit_entropy(x):
+            qp.IsingXX(x, wires=[0, 1])
+            return qp.vn_entropy(wires=wires, log_base=base)
+
+        entropy = circuit_entropy(jnp.array(param))
+
+        expected_entropy = expected_entropy_ising_xx(param) / np.log(base)
+
+        assert qp.math.allclose(entropy, expected_entropy)
+
+
+    @pytest.mark.jax
+    @pytest.mark.parametrize("wires", single_wires_list)
+    @pytest.mark.parametrize("param", parameters)
+    @pytest.mark.parametrize("base", base)
+    @pytest.mark.parametrize("diff_method", diff_methods)
+    @pytest.mark.parametrize("interface", ["jax"])
+    def test_IsingXX_qnode_entropy_grad_jax(self, param, wires, base, diff_method, interface):
+        """Test entropy for a QNode gradient with Jax."""
+        import jax
+
+        dev = qp.device("flagquantum.qubit", wires=2)
+
+        @qp.qnode(dev, interface=interface, diff_method=diff_method)
+        def circuit_entropy(x):
+            qp.IsingXX(x, wires=[0, 1])
+            return qp.vn_entropy(wires=wires, log_base=base)
+
+        grad_entropy = jax.grad(circuit_entropy)(jax.numpy.array(param))
+        grad_expected_entropy = expected_entropy_grad_ising_xx(param) / np.log(base)
+
+        # higher tolerance for finite-diff method
+        tol = 1e-8 if diff_method == "backprop" else 1e-5
+
+        assert qp.math.allclose(grad_entropy, grad_expected_entropy, rtol=1e-04, atol=tol)
+
+
+    @pytest.mark.jax
+    @pytest.mark.parametrize("wires", single_wires_list)
+    @pytest.mark.parametrize("param", parameters)
+    @pytest.mark.parametrize("base", base)
+    @pytest.mark.parametrize("device", devices)
+    @pytest.mark.parametrize("interface", ["jax"])
+    def test_IsingXX_qnode_jax_jit_entropy(self, param, wires, base, device, interface):
+        """Test entropy for a QNode with jax-jit interface."""
+        import jax
+        import jax.numpy as jnp
+
+        dev = cpu_device(device, wires=2)
+
+        @qp.qnode(dev, interface=interface)
+        def circuit_entropy(x):
+            qp.IsingXX(x, wires=[0, 1])
+            return qp.vn_entropy(wires=wires, log_base=base)
+
+        entropy = jax.jit(circuit_entropy)(jnp.array(param))
+
+        expected_entropy = expected_entropy_ising_xx(param) / np.log(base)
+
+        assert qp.math.allclose(entropy, expected_entropy)
+
+
+    @pytest.mark.jax
+    @pytest.mark.parametrize("wires", single_wires_list)
+    @pytest.mark.parametrize("param", parameters)
+    @pytest.mark.parametrize("base", base)
+    @pytest.mark.parametrize("diff_method", diff_methods)
+    @pytest.mark.parametrize("interface", ["jax-jit"])
+    def test_IsingXX_qnode_entropy_grad_jax_jit(self, param, wires, base, diff_method, interface):
+        """Test entropy for a QNode gradient with Jax-jit."""
+        import jax
+
+        dev = qp.device("flagquantum.qubit", wires=2)
+
+        @qp.qnode(dev, interface=interface, diff_method=diff_method)
+        def circuit_entropy(x):
+            qp.IsingXX(x, wires=[0, 1])
+            return qp.vn_entropy(wires=wires, log_base=base)
+
+        grad_entropy = jax.jit(jax.grad(circuit_entropy))(jax.numpy.array(param))
+
+        grad_expected_entropy = expected_entropy_grad_ising_xx(param) / np.log(base)
+
+        assert qp.math.allclose(grad_entropy, grad_expected_entropy, rtol=1e-04, atol=1e-05)
+
+
+    def test_qnode_entropy_custom_wires(self):
+        """Test that entropy can be returned with custom wires."""
+
+        dev = qp.device("flagquantum.qubit", wires=["a", 1])
+
+        @qp.qnode(dev)
+        def circuit_entropy(x):
+            qp.IsingXX(x, wires=["a", 1])
+            return qp.vn_entropy(wires=["a"])
+
+        assert np.isclose(circuit_entropy(0.1), expected_entropy_ising_xx(0.1))
